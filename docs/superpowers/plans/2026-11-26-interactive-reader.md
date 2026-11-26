@@ -279,7 +279,7 @@ git commit -m "feat: scaffold Vite reader and sync story data"
 ### Task 2: Reader shell and DOM text
 
 **Files:**
-- Create: `src/types.ts`, `src/themes.ts`, `src/reader.ts`, `src/styles.css`, `src/scene.ts` (temporary stub), `src/main.ts`
+- Create: `src/types.ts`, `src/themes.ts`, `src/reader.ts`, `src/styles.css`, `src/vite-env.d.ts`, `src/scene.ts` (temporary stub), `src/main.ts`
 - Create: `scripts/check-app.mjs`
 
 **Interfaces:**
@@ -397,6 +397,12 @@ export const themes: Record<string, Theme> = {
 export function themeFor(slug: string): Theme {
   return themes[slug] ?? themes._default;
 }
+```
+
+Create `src/vite-env.d.ts`:
+
+```ts
+/// <reference types="vite/client" />
 ```
 
 Create `src/reader.ts`:
