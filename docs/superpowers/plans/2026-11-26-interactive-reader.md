@@ -1,6 +1,6 @@
 # Interactive Story Reader Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Build a standalone Vite + TypeScript + Three.js app at `/home/andresh/lector-otros-cuentos` that presents the three stories as a scroll-driven 3D journey with crisp DOM text.
 
@@ -31,7 +31,7 @@
 - Consumes: source JSON and Typst motif modules from the `vauls` repo.
 - Produces: app-local `src/data/stories.json` and `/motifs/<slug>.svg` assets.
 
-- [ ] **Step 1: Write the failing sync test**
+- [x] **Step 1: Write the failing sync test**
 
 Create `scripts/check-sync.mjs`:
 
@@ -62,12 +62,12 @@ if (!fs.existsSync('public/motifs/_default.svg')) {
 console.log('OK: synced story data and motifs');
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `node scripts/check-sync.mjs`
 Expected: FAIL, `ENOENT: no such file or directory, open 'src/data/stories.json'`.
 
-- [ ] **Step 3: Create the Vite scaffold**
+- [x] **Step 3: Create the Vite scaffold**
 
 Create `package.json`:
 
@@ -206,7 +206,7 @@ Create `index.html`:
 </html>
 ```
 
-- [ ] **Step 4: Write the sync script**
+- [x] **Step 4: Write the sync script**
 
 Create `scripts/sync-stories.mjs`:
 
@@ -256,7 +256,7 @@ function main() {
 main();
 ```
 
-- [ ] **Step 5: Install, sync, and verify**
+- [x] **Step 5: Install, sync, and verify**
 
 Run:
 ```bash
@@ -266,7 +266,7 @@ node scripts/check-sync.mjs
 ```
 Expected: install succeeds; sync prints `Synced 3 stories and 4 motifs`; check prints `OK: synced story data and motifs`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add . package.json package-lock.json tsconfig.json vite.config.ts vercel.json index.html \
@@ -286,7 +286,7 @@ git commit -m "feat: scaffold Vite reader and sync story data"
 - Consumes: `src/data/stories.json` via Vite JSON import.
 - Produces: working DOM reader with progress callback `(progress: number) => void` for the scene; temporary `StoryScene` no-op implementation.
 
-- [ ] **Step 1: Write the failing app build test**
+- [x] **Step 1: Write the failing app build test**
 
 Create `scripts/check-app.mjs`:
 
@@ -311,12 +311,12 @@ for (const story of data.stories) {
 console.log('OK: production build with reader shell and motif assets');
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `node scripts/check-app.mjs`
 Expected: FAIL, TypeScript cannot find `src/main.ts` (or Vite build fails).
 
-- [ ] **Step 3: Write types, themes, reader, styles, stub scene, and main**
+- [x] **Step 3: Write types, themes, reader, styles, stub scene, and main**
 
 Create `src/types.ts`:
 
@@ -740,12 +740,12 @@ button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `node scripts/check-app.mjs`
 Expected: PASS with `OK: production build with reader shell and motif assets`. The reader works functionally but the 3D scene is still a stub.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src scripts/check-app.mjs
@@ -765,7 +765,7 @@ git commit -m "feat: add DOM reader shell and styles"
 - Consumes: `Story[]`, `themeFor(slug)`, and DOM input from `main.ts`.
 - Produces: a real WebGL scene with `setProgress`, `setPointer`, `resize`, `update`.
 
-- [ ] **Step 1: Replace the stub with the Three.js scene**
+- [x] **Step 1: Replace the stub with the Three.js scene**
 
 Replace `src/scene.ts` with:
 
@@ -921,12 +921,12 @@ export class StoryScene {
 }
 ```
 
-- [ ] **Step 2: Run the full app test again**
+- [x] **Step 2: Run the full app test again**
 
 Run: `node scripts/check-app.mjs`
 Expected: PASS with `OK: production build with reader shell and motif assets` and no TypeScript errors.
 
-- [ ] **Step 3: Serve and smoke-check the built app**
+- [x] **Step 3: Serve and smoke-check the built app**
 
 Run:
 ```bash
@@ -939,11 +939,11 @@ kill "$(cat /tmp/lector-preview.pid)"
 ```
 Expected: HTML contains `id="scene"` and the motif request returns `200`.
 
-- [ ] **Step 4: Visual QA note**
+- [x] **Step 4: Visual QA note**
 
 Use a browser to open `npm run dev`. Verify the intro, three chambers, keyboard navigation, and reduced-motion mode. This cannot be visually asserted from this environment; report honestly that visual QA is pending user review rather than claiming it looks correct.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/scene.ts src/main.ts scripts/check-app.mjs
@@ -957,7 +957,7 @@ python3 - <<'PY'
 from pathlib import Path
 p = Path('docs/superpowers/plans/2026-11-26-interactive-reader.md')
 s = p.read_text(encoding='utf-8')
-p.write_text(s.replace('- [ ]', '- [x]'), encoding='utf-8')
+p.write_text(s.replace('- [x]', '- [x]'), encoding='utf-8')
 PY
 git add docs/superpowers/plans/2026-11-26-interactive-reader.md
 git commit -m "chore: mark reader plan steps complete"
