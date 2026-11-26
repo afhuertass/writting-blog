@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Otros cuentos — lector interactivo</title>
+    <title>Otros cuentos — lector</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,31 +12,7 @@
     />
   </head>
   <body>
-    <div id="app">
-      <div id="scene" aria-hidden="true"></div>
-      <div id="css3d" aria-label="Texto de los cuentos"></div>
-      <div id="grain" aria-hidden="true"></div>
-
-      <header class="topbar">
-        <span id="book-title"></span>
-        <span id="book-author"></span>
-      </header>
-
-      <section id="intro" class="intro">
-        <p class="eyebrow">Una lectura interactiva</p>
-        <h1 id="intro-title"></h1>
-        <p id="intro-author" class="intro-author"></p>
-        <button id="begin" type="button">Entrar</button>
-      </section>
-
-      <div id="all-text" class="all-text" hidden></div>
-
-      <nav id="story-nav" class="story-nav" aria-label="Cuentos"></nav>
-      <div id="progress" class="progress" aria-hidden="true">
-        <div id="progress-fill"></div>
-      </div>
-      <p id="hint" class="hint">Desliza o usa las flechas</p>
-    </div>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
