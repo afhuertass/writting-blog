@@ -135,8 +135,13 @@ button:focus-visible {
 }
 
 .reader-controls {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   max-width: 68ch;
   margin: 0 auto;
+  padding-bottom: 1rem;
+  background: var(--paper);
   display: flex;
   align-items: center;
   justify-content: space-between;

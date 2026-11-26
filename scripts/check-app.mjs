@@ -23,4 +23,6 @@ for (const story of data.stories) {
 
 const assets = fs.readdirSync('dist/assets').filter((file) => file.endsWith('.js'));
 if (assets.length === 0) throw new Error('no JS bundle');
+const cssSource = fs.readFileSync('src/styles.css', 'utf8');
+if (!/\.reader-controls\s*\{[^}]*position:\s*sticky/.test(cssSource)) throw new Error('reader controls are not sticky');
 console.log('OK: editorial React reader builds cleanly');
