@@ -1,0 +1,174 @@
+:root {
+  --paper: #f4efe6;
+  --ink: #1e1712;
+  --accent: #6d2026;
+  --muted: #7a7268;
+  --rule: rgba(30, 23, 18, 0.16);
+  font-family: 'Libertinus Serif', Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(rgba(30, 23, 18, 0.035) 0.6px, transparent 0.6px) 0 0 / 5px 5px,
+    var(--paper);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.index-page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 7rem) clamp(1.2rem, 5vw, 4rem) 5rem;
+}
+
+.index-header { margin-bottom: clamp(3rem, 8vh, 6rem); }
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.index-header h1 {
+  margin: 0;
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.author { margin: 1.2rem 0 0; font-size: 1.1rem; font-style: italic; color: var(--muted); }
+
+.story-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.story-list li { border-bottom: 1px solid var(--rule); }
+.story-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 4rem 1fr auto 2rem;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.6rem 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  transition: padding-left 180ms ease, color 180ms ease;
+}
+.story-row:hover { padding-left: 0.7rem; color: var(--accent); }
+.story-number { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.1em; }
+.story-name { font-size: clamp(1.5rem, 4vw, 2.6rem); line-height: 1.1; }
+.story-meta { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.story-arrow { font-size: 1.4rem; color: var(--accent); text-align: right; }
+
+.reader-page {
+  min-height: 100vh;
+  padding: 0 clamp(1.2rem, 5vw, 4rem) 5rem;
+}
+
+.reader-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.85rem;
+}
+.back-button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  padding: 0.4rem 0;
+}
+.reader-title { font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.reader-author { color: var(--muted); font-style: italic; }
+
+.reader-progress {
+  position: sticky;
+  top: 57px;
+  z-index: 2;
+  height: 2px;
+  background: var(--rule);
+}
+.reader-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 240ms ease;
+}
+
+.reading-surface {
+  max-width: 68ch;
+  margin: clamp(3rem, 9vh, 6rem) auto;
+  min-height: 42vh;
+  animation: fade-in 260ms ease both;
+}
+.paragraph-label {
+  margin: 0 0 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.paragraph-text {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  line-height: 1.65;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.reader-controls {
+  max-width: 68ch;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.reader-controls button {
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  padding: 0.55rem 1.3rem;
+}
+.reader-controls button:hover:not(:disabled) { background: var(--accent); color: var(--paper); }
+.reader-controls button:disabled { opacity: 0.35; cursor: not-allowed; }
+.reader-counter { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.08em; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .story-row { grid-template-columns: 2.5rem 1fr 1.5rem; }
+  .story-meta { display: none; }
+  .reader-header { grid-template-columns: auto 1fr; }
+  .reader-author { display: none; }
+  .reading-surface { margin-top: 3rem; min-height: 50vh; }
+  .paragraph-text { font-size: 1.1rem; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
