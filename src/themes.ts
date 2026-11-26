@@ -60,7 +60,7 @@ export function buildWaypoints(stories: Story[]): Waypoint[] {
         slug: story.slug,
         paragraphIndex,
         position: [
-          (paragraphIndex % 2 === 0 ? -1 : 1) * 2.4,
+          (paragraphIndex % 2 === 0 ? -1 : 1) * 0.8,
           1.7 + (paragraphIndex % 3) * 0.12,
           -(storyIndex * SEGMENT_LENGTH + 8 + t * 48),
         ],

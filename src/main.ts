@@ -39,6 +39,42 @@ window.addEventListener('pointermove', (event) => {
     -((event.clientY / window.innerHeight) * 2 - 1),
   );
 });
+let lastWheel = 0;
+window.addEventListener(
+  'wheel',
+  (event) => {
+    event.preventDefault();
+    const now = performance.now();
+    if (now - lastWheel < 180) return;
+    lastWheel = now;
+    if (event.deltaY > 0) reader.next();
+    else if (event.deltaY < 0) reader.prev();
+  },
+  { passive: false },
+);
+
+let touchStartY = 0;
+window.addEventListener(
+  'touchstart',
+  (event) => {
+    touchStartY = event.touches[0]?.clientY ?? 0;
+  },
+  { passive: true },
+);
+window.addEventListener(
+  'touchmove',
+  (event) => {
+    const currentY = event.touches[0]?.clientY ?? touchStartY;
+    const delta = touchStartY - currentY;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) reader.next();
+      else reader.prev();
+      touchStartY = currentY;
+    }
+  },
+  { passive: true },
+);
+
 window.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === ' ') {
     event.preventDefault();

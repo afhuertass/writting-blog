@@ -6,6 +6,7 @@ import type { Story } from './types';
 export class SheetLayer {
   private readonly renderer = new CSS3DRenderer();
   private readonly scene = new THREE.Scene();
+  private readonly cssCamera = new THREE.PerspectiveCamera(52, 1, 0.1, 100000);
   private readonly objects: CSS3DObject[] = [];
 
   constructor(
@@ -43,9 +44,13 @@ export class SheetLayer {
       });
 
       const object = new CSS3DObject(element);
-      object.position.set(...waypoint.position);
+      object.position.set(
+        waypoint.position[0] * 100 + 260,
+        waypoint.position[1] * 100,
+        waypoint.position[2] * 100,
+      );
       object.rotation.y = waypoint.position[0] < 0 ? 0.32 : -0.32;
-      object.scale.setScalar(0.01);
+      object.scale.setScalar(0.5);
       object.userData.index = index;
       this.objects.push(object);
       this.scene.add(object);
@@ -55,17 +60,25 @@ export class SheetLayer {
   setProgress(progress: number): void {
     const total = this.objects.length;
     if (total === 0) return;
-    const current = Math.min(Math.round(progress * (total - 1)), total - 1);
+    const current = Math.max(0, Math.min(Math.round(progress * total) - 1, total - 1));
     this.objects.forEach((object, index) => {
       const element = object.element as HTMLElement;
       const distance = Math.abs(index - current);
+      const hidden = distance > 0;
       element.classList.toggle('active', distance === 0);
-      element.style.opacity = distance === 0 ? '1' : String(Math.max(0.22, 0.75 - distance * 0.12));
+      element.style.visibility = hidden ? 'hidden' : 'visible';
+      element.style.pointerEvents = hidden ? 'none' : 'auto';
+      element.style.opacity = hidden ? '0' : distance === 0 ? '1' : '0.45';
     });
   }
 
   render(camera: THREE.Camera): void {
-    this.renderer.render(this.scene, camera);
+    const source = camera as THREE.PerspectiveCamera;
+    this.cssCamera.position.copy(source.position).multiplyScalar(100);
+    this.cssCamera.quaternion.copy(source.quaternion);
+    this.cssCamera.aspect = source.aspect;
+    this.cssCamera.updateProjectionMatrix();
+    this.renderer.render(this.scene, this.cssCamera);
   }
 
   resize(width: number, height: number): void {
