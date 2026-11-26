@@ -34,4 +34,10 @@ const appSource = fs.readFileSync('src/App.tsx', 'utf8');
 if (!appSource.includes('theme=')) throw new Error('per-story themes are not supplied');
 if (!cssSource.includes('var(--glow)')) throw new Error('story background glow is missing');
 
+if (!readerSource.includes('atmosphere')) throw new Error('atmosphere layer is missing');
+if (!readerSource.includes("'--scroll'")) throw new Error('scroll progress is not exposed to CSS');
+if (!readerSource.includes("'--parallax-x'")) throw new Error('parallax offsets are not precomputed');
+if (!cssSource.includes('@keyframes drift-a')) throw new Error('glow drift animation is missing');
+if (!cssSource.includes('@keyframes grain-shift')) throw new Error('grain animation is missing');
+
 console.log('OK: editorial React reader builds cleanly');

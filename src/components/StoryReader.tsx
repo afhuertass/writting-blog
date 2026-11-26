@@ -64,10 +64,21 @@ export function StoryReader({ story, author, theme, onBack }: Props) {
     '--accent': theme.accent,
     '--paper': theme.paper,
     '--glow': theme.glow,
+    '--scroll': reduced ? '0' : progress.toFixed(3),
+    '--parallax-x': reduced ? '0px' : `${(-40 * progress).toFixed(1)}px`,
+    '--parallax-y': reduced ? '0px' : `${(60 * progress).toFixed(1)}px`,
+    '--parallax-x-b': reduced ? '0px' : `${(30 * progress).toFixed(1)}px`,
+    '--parallax-y-b': reduced ? '0px' : `${(-50 * progress).toFixed(1)}px`,
   } as CSSProperties;
 
   return (
     <main className="reader-page" style={style}>
+      <div className="atmosphere" aria-hidden="true">
+        <div className="glow glow-a" />
+        <div className="glow glow-b" />
+        <div className="atmosphere-grain" />
+      </div>
+
       <header className="reader-header">
         <button type="button" className="back-button" onClick={onBack}>← Volver</button>
         <span className="reader-title">{story.title}</span>

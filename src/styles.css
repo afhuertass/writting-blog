@@ -81,6 +81,66 @@ button:focus-visible {
     var(--paper);
 }
 
+.atmosphere {
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  will-change: transform;
+}
+
+.glow-a {
+  width: 46vw;
+  height: 46vw;
+  left: -8%;
+  top: 6%;
+  background: radial-gradient(circle, var(--glow), transparent 68%);
+  transform: translate3d(var(--parallax-x), var(--parallax-y), 0);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+
+.glow-b {
+  width: 38vw;
+  height: 38vw;
+  right: -6%;
+  bottom: 2%;
+  background: radial-gradient(circle, var(--glow), transparent 72%);
+  opacity: 0.6;
+  transform: translate3d(var(--parallax-x-b), var(--parallax-y-b), 0);
+  animation: drift-b 28s ease-in-out infinite alternate;
+}
+
+.atmosphere-grain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(30, 23, 18, 0.05) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  opacity: 0.45;
+  animation: grain-shift 12s linear infinite;
+}
+
+@keyframes drift-a {
+  from { left: -8%; top: 6%; }
+  to { left: -4%; top: 11%; }
+}
+
+@keyframes drift-b {
+  from { right: -6%; bottom: 2%; }
+  to { right: -2%; bottom: 7%; }
+}
+
+@keyframes grain-shift {
+  from { background-position: 0 0; }
+  to { background-position: 16px 12px; }
+}
+
 .reader-header {
   position: sticky;
   top: 0;
@@ -117,6 +177,8 @@ button:focus-visible {
 }
 
 .story-article {
+  position: relative;
+  z-index: 1;
   max-width: 68ch;
   margin: clamp(3rem, 9vh, 6rem) auto;
 }
@@ -149,6 +211,8 @@ button:focus-visible {
 }
 
 .article-end {
+  position: relative;
+  z-index: 1;
   max-width: 68ch;
   margin: 0 auto 4rem;
   padding-top: 1.5rem;
@@ -180,5 +244,6 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .glow, .atmosphere-grain { animation: none !important; }
   .js-reveal .story-paragraph { opacity: 1; transform: none; }
 }
