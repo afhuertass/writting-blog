@@ -22,10 +22,16 @@ export class Reader {
     this.render();
   }
 
+  get globalIndex(): number {
+    const before = this.data.stories
+      .slice(0, this.storyIndex)
+      .reduce((total, story) => total + story.paragraphs.length, 0);
+    return before + this.paragraphIndex;
+  }
+
   begin(): void {
     this.started = true;
     el('intro').hidden = true;
-    el('story-panel').hidden = false;
     this.render();
   }
 
@@ -57,28 +63,38 @@ export class Reader {
   }
 
   gotoStory(index: number): void {
+    this.gotoParagraph(
+      this.data.stories.slice(0, index).reduce((total, story) => total + story.paragraphs.length, 0),
+    );
+  }
+
+  gotoParagraph(index: number): void {
     if (this.reduced) return;
-    this.storyIndex = Math.max(0, Math.min(index, this.data.stories.length - 1));
-    this.paragraphIndex = 0;
+    let remaining = Math.max(0, Math.min(index, this.totalParagraphs() - 1));
+    this.data.stories.forEach((story, storyIndex) => {
+      if (remaining >= story.paragraphs.length) {
+        remaining -= story.paragraphs.length;
+      } else if (this.storyIndex !== storyIndex || this.paragraphIndex !== remaining) {
+        this.storyIndex = storyIndex;
+        this.paragraphIndex = remaining;
+      }
+    });
     this.started = true;
     el('intro').hidden = true;
-    el('story-panel').hidden = false;
     this.render();
+  }
+
+  private totalParagraphs(): number {
+    return this.data.stories.reduce((total, story) => total + story.paragraphs.length, 0);
   }
 
   private progress(): number {
     if (this.reduced) return 1;
-    const before = this.data.stories
-      .slice(0, this.storyIndex)
-      .reduce((total, story) => total + story.paragraphs.length, 0);
-    const total = this.data.stories.reduce((sum, story) => sum + story.paragraphs.length, 0);
-    return (before + this.paragraphIndex + 1) / total;
+    return (this.globalIndex + 1) / this.totalParagraphs();
   }
 
   private bind(): void {
     el('begin').addEventListener('click', () => this.begin());
-    el('next').addEventListener('click', () => this.next());
-    el('prev').addEventListener('click', () => this.prev());
     const nav = el('story-nav');
     this.data.stories.forEach((story, index) => {
       const button = document.createElement('button');
@@ -100,7 +116,6 @@ export class Reader {
     this.onProgress(progress);
 
     if (this.reduced) {
-      el('story-panel').hidden = true;
       el('all-text').hidden = false;
       const all = el('all-text');
       all.replaceChildren();
@@ -117,12 +132,6 @@ export class Reader {
       return;
     }
 
-    const story = this.data.stories[this.storyIndex];
-    el('story-kicker').textContent = `Cuento ${this.storyIndex + 1} de ${this.data.stories.length}`;
-    el('story-title').textContent = story.title;
-    el('story-author').textContent = this.data.author;
-    el('paragraph').textContent = story.paragraphs[this.paragraphIndex];
-    el('counter').textContent = `${this.paragraphIndex + 1} / ${story.paragraphs.length}`;
     Array.from(el('story-nav').children).forEach((node, index) => {
       node.classList.toggle('active', index === this.storyIndex);
     });

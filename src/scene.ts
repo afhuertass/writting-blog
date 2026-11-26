@@ -1,19 +1,17 @@
 import * as THREE from 'three';
-import { themeFor } from './themes';
+import { themeFor, totalLength } from './themes';
 import type { Story } from './types';
 
 export class StoryScene {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly scene = new THREE.Scene();
-  private readonly camera = new THREE.PerspectiveCamera(48, 1, 0.1, 400);
-  private readonly curve: THREE.CatmullRomCurve3;
-  private readonly particles: THREE.Points;
-  private readonly motifs: THREE.Mesh[] = [];
-  private readonly target = new THREE.Vector3();
-  private readonly lookTarget = new THREE.Vector3();
+  private readonly cameraInstance = new THREE.PerspectiveCamera(52, 1, 0.1, 500);
+  private readonly target = new THREE.Vector3(0, 1.7, 0);
+  private readonly lookTarget = new THREE.Vector3(0, 1.7, -10);
   private readonly pointer = new THREE.Vector2();
   private progress = 0;
   private elapsed = 0;
+  private length = 1;
 
   constructor(
     private readonly container: HTMLElement,
@@ -22,95 +20,145 @@ export class StoryScene {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(this.renderer.domElement);
+    this.length = totalLength(stories);
 
-    const firstTheme = themeFor(stories[0]?.slug ?? '_default');
-    this.scene.background = new THREE.Color(firstTheme.background);
-    this.scene.fog = new THREE.FogExp2(firstTheme.fog, 0.028);
+    const theme = themeFor(stories[0]?.slug ?? '_default');
+    this.scene.background = new THREE.Color(theme.background);
+    this.scene.fog = new THREE.FogExp2(theme.fog, 0.018);
+    this.scene.add(new THREE.AmbientLight(0xffffff, 0.55));
 
-    const points = [
-      new THREE.Vector3(0, 0, 8),
-      ...stories.map((_, index) => new THREE.Vector3(Math.sin(index * 1.7) * 2.4, 0, -index * 20)),
-      new THREE.Vector3(0, 0, -stories.length * 20 - 12),
-    ];
-    this.curve = new THREE.CatmullRomCurve3(points);
-
-    const thread = new THREE.Mesh(
-      new THREE.TubeGeometry(this.curve, 240, 0.035, 8, false),
-      new THREE.MeshBasicMaterial({ color: firstTheme.accent, transparent: true, opacity: 0.7 }),
-    );
-    this.scene.add(thread);
-
-    const count = 900;
-    const positions = new Float32Array(count * 3);
-    for (let index = 0; index < count; index += 1) {
-      const point = this.curve.getPoint(Math.random());
-      positions[index * 3] = point.x + (Math.random() - 0.5) * 16;
-      positions[index * 3 + 1] = (Math.random() - 0.5) * 10;
-      positions[index * 3 + 2] = point.z + (Math.random() - 0.5) * 16;
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    this.particles = new THREE.Points(
-      geometry,
-      new THREE.PointsMaterial({
-        color: firstTheme.particle,
-        size: firstTheme.particleSize,
-        transparent: true,
-        opacity: 0.62,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-      }),
-    );
-    this.scene.add(this.particles);
-
-    const loader = new THREE.TextureLoader();
-    stories.forEach((story, index) => {
-      const theme = themeFor(story.slug);
-      const texture = loader.load(`/motifs/${story.slug}.svg`);
-      const material = new THREE.MeshBasicMaterial({
-        map: texture,
-        transparent: true,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      });
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
-      const anchor = this.curve.getPoint((index + 1) / (stories.length + 1));
-      mesh.position.copy(anchor).add(new THREE.Vector3(0, 1.5, 0));
-      mesh.scale.set(theme.motifHeight * theme.motifRatio, theme.motifHeight, 1);
-      mesh.userData.baseY = mesh.position.y;
-      mesh.userData.index = index;
-      this.motifs.push(mesh);
-      this.scene.add(mesh);
-
-      const glow = new THREE.Mesh(
-        new THREE.PlaneGeometry(1, 1),
-        new THREE.MeshBasicMaterial({
-          color: theme.accent,
-          transparent: true,
-          opacity: 0.13,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending,
-        }),
-      );
-      glow.position.copy(mesh.position);
-      glow.position.z -= 0.05;
-      glow.scale.copy(mesh.scale).multiplyScalar(1.6);
-      this.scene.add(glow);
-    });
-
-    this.camera.position.copy(this.curve.getPoint(0));
-    this.lookTarget.copy(this.curve.getPoint(0.02));
+    this.buildDioramas();
     this.resize();
+  }
+
+  get camera(): THREE.Camera {
+    return this.cameraInstance;
+  }
+
+  private buildDioramas(): void {
+    const loader = new THREE.TextureLoader();
+    this.stories.forEach((story, storyIndex) => {
+      const theme = themeFor(story.slug);
+      const baseZ = -storyIndex * 70;
+
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(50, 70),
+        new THREE.MeshStandardMaterial({ color: theme.ground, roughness: 0.9 }),
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.set(0, 0, baseZ - 35);
+      this.scene.add(ground);
+
+      const lamp = new THREE.PointLight(theme.light, 2.2, 55);
+      lamp.position.set(0, 7, baseZ - 24);
+      this.scene.add(lamp);
+
+      if (story.slug === 'trenesmanzanas') {
+        this.addRails(baseZ);
+        this.addApple(baseZ - 12);
+      } else if (story.slug === 'elultimodiaenbogota') {
+        this.addBuildings(baseZ, theme.light);
+        this.addRose(baseZ - 14);
+      } else if (story.slug === 'el-ultimo-regalo') {
+        this.addHarbor(baseZ);
+        const mark = new THREE.Mesh(
+          new THREE.PlaneGeometry(3, 3),
+          new THREE.MeshBasicMaterial({
+            map: loader.load(`/motifs/${story.slug}.svg`),
+            transparent: true,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+          }),
+        );
+        mark.position.set(0, 3.2, baseZ - 48);
+        this.scene.add(mark);
+      }
+    });
+  }
+
+  private addRails(baseZ: number): void {
+    for (const x of [-1.4, 1.4]) {
+      const rail = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12, 0.12, 64),
+        new THREE.MeshStandardMaterial({ color: 0x6c7378, metalness: 0.6, roughness: 0.4 }),
+      );
+      rail.position.set(x, 0.08, baseZ - 32);
+      this.scene.add(rail);
+    }
+  }
+
+  private addApple(z: number): void {
+    const crate = new THREE.Mesh(
+      new THREE.BoxGeometry(1.4, 0.9, 1.4),
+      new THREE.MeshStandardMaterial({ color: 0x6b4228 }),
+    );
+    crate.position.set(-3.4, 0.45, z);
+    this.scene.add(crate);
+    const apple = new THREE.Mesh(
+      new THREE.SphereGeometry(0.42, 20, 16),
+      new THREE.MeshStandardMaterial({ color: 0xa32f35, roughness: 0.5 }),
+    );
+    apple.position.set(-3.4, 1.15, z);
+    this.scene.add(apple);
+  }
+
+  private addBuildings(baseZ: number, glow: number): void {
+    const material = new THREE.MeshStandardMaterial({ color: 0x1b1713, roughness: 0.9 });
+    const windowMaterial = new THREE.MeshBasicMaterial({ color: glow });
+    for (let index = 0; index < 8; index += 1) {
+      const side = index % 2 === 0 ? -1 : 1;
+      const building = new THREE.Mesh(new THREE.BoxGeometry(5, 6 + index, 7), material);
+      building.position.set(side * 7, (6 + index) / 2, baseZ - 8 - index * 7);
+      this.scene.add(building);
+      const window = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.9), windowMaterial);
+      window.position.set(side * 4.4, 2.6, baseZ - 8 - index * 7);
+      window.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      this.scene.add(window);
+    }
+  }
+
+  private addRose(z: number): void {
+    const stem = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.06, 0.08, 1.6, 8),
+      new THREE.MeshStandardMaterial({ color: 0x2e7d32 }),
+    );
+    stem.position.set(3.4, 0.8, z);
+    this.scene.add(stem);
+    const bloom = new THREE.Mesh(
+      new THREE.SphereGeometry(0.55, 20, 16),
+      new THREE.MeshStandardMaterial({ color: 0xd32f2f, roughness: 0.6 }),
+    );
+    bloom.position.set(3.4, 1.8, z);
+    this.scene.add(bloom);
+  }
+
+  private addHarbor(baseZ: number): void {
+    const water = new THREE.Mesh(
+      new THREE.PlaneGeometry(50, 70),
+      new THREE.MeshStandardMaterial({ color: 0x101820, roughness: 0.35, metalness: 0.2 }),
+    );
+    water.rotation.x = -Math.PI / 2;
+    water.position.set(0, -0.02, baseZ - 35);
+    this.scene.add(water);
+    for (let index = 0; index < 6; index += 1) {
+      const crate = new THREE.Mesh(
+        new THREE.BoxGeometry(1.8, 1.4, 1.8),
+        new THREE.MeshStandardMaterial({ color: 0x3a2a22 }),
+      );
+      crate.position.set(index % 2 === 0 ? -3.8 : 3.8, 0.7, baseZ - 12 - index * 8);
+      this.scene.add(crate);
+    }
   }
 
   setProgress(progress: number): void {
     this.progress = Math.max(0, Math.min(progress, 1));
-    const scaled = this.progress * this.stories.length;
-    const index = Math.min(Math.floor(scaled), Math.max(this.stories.length - 1, 0));
+    const index = Math.min(
+      Math.floor(this.progress * this.stories.length),
+      Math.max(this.stories.length - 1, 0),
+    );
     const theme = themeFor(this.stories[index]?.slug ?? '_default');
     (this.scene.background as THREE.Color).setHex(theme.background);
     if (this.scene.fog) (this.scene.fog as THREE.FogExp2).color.setHex(theme.fog);
-    (this.particles.material as THREE.PointsMaterial).color.setHex(theme.particle);
   }
 
   setPointer(x: number, y: number): void {
@@ -121,33 +169,21 @@ export class StoryScene {
     const width = this.container.clientWidth || window.innerWidth;
     const height = this.container.clientHeight || window.innerHeight;
     this.renderer.setSize(width, height, false);
-    this.camera.aspect = width / height;
-    this.camera.updateProjectionMatrix();
+    this.cameraInstance.aspect = width / height;
+    this.cameraInstance.updateProjectionMatrix();
   }
 
   update(delta: number): void {
     this.elapsed += delta;
-    const here = this.curve.getPoint(this.progress);
-    const ahead = this.curve.getPoint(Math.min(this.progress + 0.025, 1));
-    this.target.copy(here).add(new THREE.Vector3(this.pointer.x * 1.1, this.pointer.y * 0.7, 0));
-    this.camera.position.lerp(this.target, 0.055);
-    this.lookTarget.lerp(ahead, 0.09);
-    this.camera.lookAt(this.lookTarget);
-
-    const currentIndex = Math.min(
-      Math.floor(this.progress * this.stories.length),
-      this.stories.length - 1,
+    const sway = Math.sin(this.elapsed * 0.25) * 0.35;
+    this.target.set(
+      this.pointer.x * 0.9 + sway,
+      1.7 + this.pointer.y * 0.25,
+      -this.progress * this.length,
     );
-    const theme = themeFor(this.stories[currentIndex]?.slug ?? '_default');
-    this.particles.rotation.z = Math.sin(this.elapsed * theme.drift * 0.1) * 0.04;
-    this.motifs.forEach((mesh) => {
-      const index = mesh.userData.index as number;
-      mesh.rotation.y = Math.sin(this.elapsed * 0.35 + index) * 0.18;
-      mesh.position.y = (mesh.userData.baseY as number) + Math.sin(this.elapsed * 0.7 + index) * 0.1;
-      const distance = Math.abs(index / Math.max(this.stories.length - 1, 1) - this.progress);
-      mesh.visible = distance < 0.32 || this.progress < 0.04;
-    });
-
-    this.renderer.render(this.scene, this.camera);
+    this.cameraInstance.position.lerp(this.target, 0.07);
+    this.lookTarget.lerp(new THREE.Vector3(0, 1.7, this.cameraInstance.position.z - 12), 0.1);
+    this.cameraInstance.lookAt(this.lookTarget);
+    this.renderer.render(this.scene, this.cameraInstance);
   }
 }

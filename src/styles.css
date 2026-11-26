@@ -8,50 +8,50 @@
 }
 
 * { box-sizing: border-box; }
-
 html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 
-#scene { position: fixed; inset: 0; z-index: 0; }
-#scene canvas { display: block; width: 100%; height: 100%; }
+#scene, #css3d { position: fixed; inset: 0; }
+#scene { z-index: 0; }
+#css3d { z-index: 2; pointer-events: none; }
+#scene canvas, #css3d > div { display: block; width: 100%; height: 100%; }
 
 #grain {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.12;
+  opacity: 0.1;
   background-image: radial-gradient(#f2f2f0 0.5px, transparent 0.5px);
   background-size: 4px 4px;
 }
 
 .topbar {
   position: fixed;
-  z-index: 3;
+  z-index: 4;
   top: 0;
   left: 0;
   right: 0;
   display: flex;
   justify-content: space-between;
-  padding: 1.2rem 1.6rem;
+  padding: 1rem 1.5rem;
   color: var(--paper);
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-#reader { position: relative; z-index: 2; height: 100%; }
-
 .intro {
-  position: absolute;
+  position: fixed;
+  z-index: 5;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
   color: var(--paper);
+  text-align: center;
+  background: rgba(10, 8, 7, 0.35);
 }
-
 .eyebrow { letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.75rem; opacity: 0.8; }
 .intro h1 { font-size: clamp(2.4rem, 7vw, 5.4rem); margin: 0.5rem 0; font-weight: 400; }
 .intro-author { font-style: italic; opacity: 0.85; }
@@ -64,66 +64,56 @@ button {
   color: var(--paper);
   padding: 0.55rem 1.2rem;
   cursor: pointer;
-  transition: background 160ms ease, transform 160ms ease;
 }
-button:hover, button:focus-visible { background: var(--accent); transform: translateY(-1px); }
+button:hover, button:focus-visible { background: var(--accent); }
 button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-
-#begin { margin-top: 2rem; font-size: 1rem; }
-
-.story-panel {
-  position: absolute;
-  right: clamp(1rem, 6vw, 6rem);
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(34rem, calc(100vw - 2rem));
-  max-height: 76vh;
-  overflow: auto;
-  padding: 2rem 2.2rem;
-  background: var(--paper);
-  color: var(--ink);
-  border-left: 4px solid var(--accent);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
-}
-
-.kicker { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
-.story-panel h2 { margin: 0.3rem 0 0.2rem; font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 400; }
-.byline { margin: 0 0 1.6rem; font-style: italic; color: var(--accent); }
-.paragraph { font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.65; text-align: justify; }
-
-.reader-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.8rem; }
-.reader-controls button { color: var(--accent); border-color: var(--accent); }
-.reader-controls button:hover, .reader-controls button:focus-visible { background: var(--accent); color: var(--paper); }
-#counter { font-size: 0.8rem; letter-spacing: 0.1em; }
+#begin { margin-top: 2rem; }
 
 .story-nav {
   position: fixed;
-  z-index: 3;
-  left: 1.6rem;
-  bottom: 3.2rem;
+  z-index: 4;
+  left: 1.5rem;
+  bottom: 2.4rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
   align-items: flex-start;
 }
-.story-nav button { font-size: 0.75rem; border-color: rgba(242, 242, 240, 0.35); }
+.story-nav button { font-size: 0.68rem; border-color: rgba(242, 242, 240, 0.35); }
 .story-nav button.active { background: var(--accent); color: var(--paper); }
 
-.progress { position: fixed; z-index: 4; left: 0; bottom: 0; width: 100%; height: 3px; background: rgba(242, 242, 240, 0.18); }
+.progress { position: fixed; z-index: 5; left: 0; bottom: 0; width: 100%; height: 3px; background: rgba(242, 242, 240, 0.18); }
 #progress-fill { height: 100%; width: 0; background: var(--accent); transition: width 220ms ease; }
+.hint { position: fixed; z-index: 4; right: 1.5rem; bottom: 1.2rem; color: var(--paper); font-size: 0.68rem; letter-spacing: 0.14em; opacity: 0.7; }
 
-.hint { position: fixed; z-index: 3; right: 1.6rem; bottom: 1.2rem; color: var(--paper); font-size: 0.7rem; letter-spacing: 0.15em; opacity: 0.7; }
-
-.all-text { position: absolute; inset: 0; overflow: auto; padding: 5rem max(1.5rem, 12vw); background: var(--paper); color: var(--ink); }
+.all-text { position: fixed; z-index: 6; inset: 0; overflow: auto; padding: 5rem max(1.5rem, 12vw); background: var(--paper); color: var(--ink); }
 .all-text h2 { margin-top: 3rem; font-weight: 400; }
 .all-text p { font-size: 1.05rem; line-height: 1.65; text-align: justify; }
 
-.reduced-motion #scene, .reduced-motion #grain, .reduced-motion .hint { display: none; }
+.reduced-motion #scene, .reduced-motion #css3d, .reduced-motion #grain,
+.reduced-motion .hint, .reduced-motion .story-nav { display: none; }
 .reduced-motion html, .reduced-motion body { overflow: auto; }
 
 @media (max-width: 720px) {
-  .story-panel { right: 1rem; left: 1rem; width: auto; top: auto; bottom: 4rem; transform: none; max-height: 58vh; padding: 1.3rem; }
   .story-nav { left: 1rem; bottom: 0.8rem; flex-direction: row; flex-wrap: wrap; }
-  .story-nav button { font-size: 0.65rem; padding: 0.35rem 0.7rem; }
-  .topbar { padding: 0.8rem 1rem; font-size: 0.7rem; }
+  .story-nav button { font-size: 0.62rem; padding: 0.35rem 0.7rem; }
+  .topbar { padding: 0.7rem 1rem; font-size: 0.66rem; }
 }
+
+.sheet {
+  width: 420px;
+  padding: 1.6rem 1.8rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: center;
+  transition: opacity 240ms ease, filter 240ms ease;
+  filter: brightness(0.8);
+}
+.sheet.active { filter: brightness(1); }
+.sheet:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.sheet-kicker { margin: 0 0 0.8rem; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.sheet-text { margin: 0; font-size: 1rem; line-height: 1.6; text-align: justify; }

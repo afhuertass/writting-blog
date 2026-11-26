@@ -1,18 +1,38 @@
 import './styles.css';
 import book from './data/stories.json';
 import { Reader } from './reader';
+import { SheetLayer } from './sheets';
 import { StoryScene } from './scene';
+import { orderedStories } from './themes';
 import type { BookData } from './types';
 
 const data = book as BookData;
+data.stories = orderedStories(data.stories);
+
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const container = document.getElementById('scene');
-if (!container) throw new Error('missing #scene');
+const sceneHost = document.getElementById('scene');
+const sheetHost = document.getElementById('css3d');
+if (!sceneHost || !sheetHost) throw new Error('missing scene or CSS3D host');
 
-const scene = new StoryScene(container, data.stories);
-const reader = new Reader(data, (progress) => scene.setProgress(progress), reduced);
+const scene = new StoryScene(sceneHost, data.stories);
+let reader: Reader;
+const sheets = new SheetLayer(sheetHost, data.stories, (index) => reader.gotoParagraph(index));
+reader = new Reader(
+  data,
+  (progress) => {
+    scene.setProgress(progress);
+    sheets.setProgress(progress);
+  },
+  reduced,
+);
 
-window.addEventListener('resize', () => scene.resize());
+function resize(): void {
+  scene.resize();
+  sheets.resize(window.innerWidth, window.innerHeight);
+}
+window.addEventListener('resize', resize);
+resize();
+
 window.addEventListener('pointermove', (event) => {
   scene.setPointer(
     (event.clientX / window.innerWidth) * 2 - 1,
@@ -39,6 +59,7 @@ if (!reduced) {
     const delta = Math.min((now - previous) / 1000, 0.1);
     previous = now;
     scene.update(delta);
+    sheets.render(scene.camera);
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

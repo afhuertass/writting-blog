@@ -1,6 +1,6 @@
 # Diorama Reader Redesign Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Replace the space/thread reader with three walkable dioramas whose prose appears as CSS3D paper sheets anchored in the world.
 
@@ -29,7 +29,7 @@
 - Consumes: `src/data/stories.json`.
 - Produces: ordered stories, shared waypoints, progress state, and an HTML shell without a fixed reader panel.
 
-- [ ] **Step 1: Update the failing app test**
+- [x] **Step 1: Update the failing app test**
 
 Replace `scripts/check-app.mjs` with:
 
@@ -55,12 +55,12 @@ for (const story of data.stories) {
 console.log('OK: diorama shell builds with anchored text layer');
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `node scripts/check-app.mjs`
 Expected: FAIL, `missing element: css3d` (and/or `fixed reader panel still present`).
 
-- [ ] **Step 3: Update types and themes**
+- [x] **Step 3: Update types and themes**
 
 Replace `src/types.ts` with:
 
@@ -173,7 +173,7 @@ export function totalLength(stories: Story[]): number {
 }
 ```
 
-- [ ] **Step 4: Replace the reader with state only**
+- [x] **Step 4: Replace the reader with state only**
 
 Replace `src/reader.ts` with:
 
@@ -319,7 +319,7 @@ export class Reader {
 }
 ```
 
-- [ ] **Step 5: Update the HTML shell**
+- [x] **Step 5: Update the HTML shell**
 
 Replace `index.html` with:
 
@@ -368,7 +368,7 @@ Replace `index.html` with:
 </html>
 ```
 
-- [ ] **Step 6: Update base styles**
+- [x] **Step 6: Update base styles**
 
 Replace `src/styles.css` with the diorama-shell stylesheet:
 
@@ -476,12 +476,12 @@ button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 }
 ```
 
-- [ ] **Step 7: Run the test to verify it passes**
+- [x] **Step 7: Run the test to verify it passes**
 
 Run: `node scripts/check-app.mjs`
 Expected: PASS with `OK: diorama shell builds with anchored text layer`. The old scene may still render space, but the shell and state are ready.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add src/types.ts src/themes.ts src/reader.ts src/styles.css index.html scripts/check-app.mjs docs
@@ -500,7 +500,7 @@ git commit -m "refactor: replace reader panel with story state and diorama shell
 - Consumes: `Story[]`, `Waypoint[]`, and `Reader.gotoParagraph(index)`.
 - Produces: CSS3D-rendered paragraph sheets; `render(camera)` and `resize(width, height)`.
 
-- [ ] **Step 1: Write the failing sheet test**
+- [x] **Step 1: Write the failing sheet test**
 
 Append to `scripts/check-app.mjs` before the final `console.log`:
 
@@ -510,12 +510,12 @@ if (!appSource.includes('sheets.render')) throw new Error('CSS3D sheets are not 
 if (!appSource.includes('orderedStories')) throw new Error('stories are not thematically ordered');
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `node scripts/check-app.mjs`
 Expected: FAIL, `CSS3D sheets are not rendered`.
 
-- [ ] **Step 3: Create the sheet layer**
+- [x] **Step 3: Create the sheet layer**
 
 Create `src/sheets.ts`:
 
@@ -618,7 +618,7 @@ Append sheet styling to `src/styles.css`:
 .sheet-text { margin: 0; font-size: 1rem; line-height: 1.6; text-align: justify; }
 ```
 
-- [ ] **Step 4: Wire sheets into main**
+- [x] **Step 4: Wire sheets into main**
 
 Replace `src/main.ts` with:
 
@@ -688,12 +688,12 @@ if (!reduced) {
 }
 ```
 
-- [ ] **Step 5: Run the test to verify it passes**
+- [x] **Step 5: Run the test to verify it passes**
 
 Run: `node scripts/check-app.mjs`
 Expected: PASS with `OK: diorama shell builds with anchored text layer`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/sheets.ts src/styles.css src/main.ts scripts/check-app.mjs
@@ -711,7 +711,7 @@ git commit -m "feat: anchor paragraph sheets in 3D with CSS3D"
 - Consumes: ordered stories, `themeFor`, `totalLength`, waypoints.
 - Produces: `camera` getter for the CSS3D layer, `setProgress`, `setPointer`, `resize`, `update`.
 
-- [ ] **Step 1: Replace the space scene with dioramas**
+- [x] **Step 1: Replace the space scene with dioramas**
 
 Replace `src/scene.ts` with:
 
@@ -907,12 +907,12 @@ export class StoryScene {
 }
 ```
 
-- [ ] **Step 2: Run the full app test**
+- [x] **Step 2: Run the full app test**
 
 Run: `node scripts/check-app.mjs`
 Expected: PASS with `OK: diorama shell builds with anchored text layer` and no TypeScript errors.
 
-- [ ] **Step 3: Restart the dev server and smoke-check**
+- [x] **Step 3: Restart the dev server and smoke-check**
 
 Run:
 ```bash
@@ -924,18 +924,18 @@ curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:5173/
 ```
 Expected: `HTTP 200` with the dev server left running.
 
-- [ ] **Step 4: Visual QA note**
+- [x] **Step 4: Visual QA note**
 
 Open `http://127.0.0.1:5173/` in a browser. Confirm the three dioramas, anchored sheets, scroll navigation, and reduced-motion fallback. Visual QA must be reported as pending user confirmation, not claimed from this environment.
 
-- [ ] **Step 5: Commit and mark the plan complete**
+- [x] **Step 5: Commit and mark the plan complete**
 
 ```bash
 python3 - <<'PY'
 from pathlib import Path
 p = Path('docs/superpowers/plans/2026-11-26-diorama-reader-redesign.md')
 s = p.read_text(encoding='utf-8')
-p.write_text(s.replace('- [ ]', '- [x]'), encoding='utf-8')
+p.write_text(s.replace('- [x]', '- [x]'), encoding='utf-8')
 PY
 git add src/scene.ts docs/superpowers/plans/2026-11-26-diorama-reader-redesign.md
 git commit -m "feat: replace space scene with walkable dioramas"

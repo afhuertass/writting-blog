@@ -15,9 +15,12 @@ export interface Theme {
   background: number;
   fog: number;
   accent: number;
-  particle: number;
-  particleSize: number;
-  drift: number;
-  motifHeight: number;
-  motifRatio: number;
+  ground: number;
+  light: number;
+}
+
+export interface Waypoint {
+  slug: string;
+  paragraphIndex: number;
+  position: [number, number, number];
 }

@@ -14,6 +14,7 @@
   <body>
     <div id="app">
       <div id="scene" aria-hidden="true"></div>
+      <div id="css3d" aria-label="Texto de los cuentos"></div>
       <div id="grain" aria-hidden="true"></div>
 
       <header class="topbar">
@@ -21,28 +22,14 @@
         <span id="book-author"></span>
       </header>
 
-      <main id="reader">
-        <section id="intro" class="intro">
-          <p class="eyebrow">Una lectura interactiva</p>
-          <h1 id="intro-title"></h1>
-          <p id="intro-author" class="intro-author"></p>
-          <button id="begin" type="button">Empezar a leer</button>
-        </section>
+      <section id="intro" class="intro">
+        <p class="eyebrow">Una lectura interactiva</p>
+        <h1 id="intro-title"></h1>
+        <p id="intro-author" class="intro-author"></p>
+        <button id="begin" type="button">Entrar</button>
+      </section>
 
-        <article id="story-panel" class="story-panel" hidden>
-          <p id="story-kicker" class="kicker"></p>
-          <h2 id="story-title"></h2>
-          <p id="story-author" class="byline"></p>
-          <p id="paragraph" class="paragraph"></p>
-          <div class="reader-controls">
-            <button id="prev" type="button">Anterior</button>
-            <span id="counter"></span>
-            <button id="next" type="button">Siguiente</button>
-          </div>
-        </article>
-
-        <div id="all-text" class="all-text" hidden></div>
-      </main>
+      <div id="all-text" class="all-text" hidden></div>
 
       <nav id="story-nav" class="story-nav" aria-label="Cuentos"></nav>
       <div id="progress" class="progress" aria-hidden="true">
