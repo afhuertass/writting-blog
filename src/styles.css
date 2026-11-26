@@ -75,7 +75,7 @@ button:focus-visible {
 
 .reader-page {
   min-height: 100vh;
-  padding: 0 clamp(1.2rem, 5vw, 4rem) 5rem;
+  padding: 0 clamp(1.2rem, 5vw, 4rem) 4rem;
   background:
     radial-gradient(circle at 18% 12%, var(--glow), transparent 46%),
     var(--paper);
@@ -113,92 +113,72 @@ button:focus-visible {
 .reader-progress-fill {
   height: 100%;
   background: var(--accent);
-  transition: width 240ms ease;
+  transition: width 120ms linear;
 }
 
-.reading-stage {
-  position: relative;
+.story-article {
   max-width: 68ch;
   margin: clamp(3rem, 9vh, 6rem) auto;
-  min-height: 42vh;
 }
 
-.reading-surface {
-  max-width: 68ch;
-}
-
-.reading-surface.outgoing {
-  position: absolute;
-  inset: 0;
-  animation: page-out 320ms ease both;
-}
-
-.reading-surface.incoming {
-  position: relative;
-  animation: page-in 320ms ease both;
-}
-
-.paragraph-label {
-  margin: 0 0 1.5rem;
+.story-label {
+  margin: 0 0 2.5rem;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
 }
-.paragraph-text {
-  margin: 0;
+
+.story-paragraph {
+  margin: 0 0 1.7em;
   font-size: clamp(1.2rem, 2.1vw, 1.55rem);
   line-height: 1.65;
   text-align: justify;
   hyphens: auto;
 }
 
-.reader-controls {
-  position: sticky;
-  bottom: 0;
-  z-index: 3;
+.js-reveal .story-paragraph {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.js-reveal .story-paragraph.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.article-end {
   max-width: 68ch;
-  margin: 0 auto;
-  padding-bottom: 1rem;
-  background: var(--paper);
+  margin: 0 auto 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--muted);
 }
-.reader-controls button {
+.article-end button {
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: transparent;
   color: var(--accent);
   padding: 0.55rem 1.3rem;
 }
-.reader-controls button:hover:not(:disabled) { background: var(--accent); color: var(--paper); }
-.reader-controls button:disabled { opacity: 0.35; cursor: not-allowed; }
-.reader-counter { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.08em; }
-
-@keyframes page-in {
-  from { opacity: 0; transform: translateY(14px); filter: blur(2px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-@keyframes page-out {
-  from { opacity: 0.85; transform: translateY(0); filter: blur(0); }
-  to { opacity: 0; transform: translateY(-18px); filter: blur(3px); }
-}
+.article-end button:hover { background: var(--accent); color: var(--paper); }
 
 @media (max-width: 700px) {
   .story-row { grid-template-columns: 2.5rem 1fr 1.5rem; }
   .story-meta { display: none; }
   .reader-header { grid-template-columns: auto 1fr; }
   .reader-author { display: none; }
-  .reading-surface { margin-top: 3rem; min-height: 50vh; }
-  .paragraph-text { font-size: 1.1rem; text-align: left; }
+  .story-paragraph { font-size: 1.1rem; text-align: left; }
+  .article-end { flex-direction: column; align-items: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reading-surface.outgoing { display: none; }
+  .js-reveal .story-paragraph { opacity: 1; transform: none; }
 }

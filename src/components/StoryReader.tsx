@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Story } from '../types';
 
 export interface ReaderTheme {
@@ -15,61 +15,51 @@ interface Props {
 }
 
 export function StoryReader({ story, author, theme, onBack }: Props) {
-  const [index, setIndex] = useState(0);
-  const [outgoing, setOutgoing] = useState<number | null>(null);
-  const timer = useRef<number | null>(null);
+  const [progress, setProgress] = useState(0);
+  const articleRef = useRef<HTMLElement | null>(null);
   const reduced = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches).current;
-  const last = story.paragraphs.length - 1;
-
-  const goTo = useCallback(
-    (target: number) => {
-      const next = Math.max(0, Math.min(target, last));
-      if (next === index) return;
-      if (timer.current !== null) window.clearTimeout(timer.current);
-      if (reduced) {
-        setOutgoing(null);
-        setIndex(next);
-        return;
-      }
-      setOutgoing(index);
-      setIndex(next);
-      timer.current = window.setTimeout(() => setOutgoing(null), 340);
-    },
-    [index, last, reduced],
-  );
-
-  const next = useCallback(() => goTo(index + 1), [goTo, index]);
-  const prev = useCallback(() => goTo(index - 1), [goTo, index]);
 
   useEffect(() => {
-    setIndex(0);
-    setOutgoing(null);
+    window.scrollTo(0, 0);
+    setProgress(0);
   }, [story.slug]);
 
-  useEffect(
-    () => () => {
-      if (timer.current !== null) window.clearTimeout(timer.current);
-    },
-    [],
-  );
+  useEffect(() => {
+    const onScroll = (): void => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [story.slug]);
 
   useEffect(() => {
-    const handleKey = (event: KeyboardEvent): void => {
-      if (event.key === 'ArrowRight' || event.key === ' ') {
-        event.preventDefault();
-        next();
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        prev();
-      } else if (event.key === 'Escape') {
-        onBack();
-      }
+    const article = articleRef.current;
+    if (!article || reduced) return;
+    article.classList.add('js-reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.04 },
+    );
+    article.querySelectorAll('.story-paragraph').forEach((node) => observer.observe(node));
+    return () => {
+      observer.disconnect();
+      article.classList.remove('js-reveal');
     };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [next, prev, onBack]);
+  }, [story.slug, reduced]);
 
-  const progress = ((index + 1) / story.paragraphs.length) * 100;
   const style = {
     '--accent': theme.accent,
     '--paper': theme.paper,
@@ -85,34 +75,19 @@ export function StoryReader({ story, author, theme, onBack }: Props) {
       </header>
 
       <div className="reader-progress" aria-hidden="true">
-        <div className="reader-progress-fill" style={{ width: `${progress}%` }} />
+        <div className="reader-progress-fill" style={{ width: `${(progress * 100).toFixed(2)}%` }} />
       </div>
 
-      <div className="reading-stage">
-        {outgoing !== null && (
-          <article className="reading-surface outgoing" aria-hidden="true">
-            <p className="paragraph-label">
-              {story.title} · {outgoing + 1}/{story.paragraphs.length}
-            </p>
-            <p className="paragraph-text">{story.paragraphs[outgoing]}</p>
-          </article>
-        )}
-        <article className="reading-surface incoming" key={index}>
-          <p className="paragraph-label">
-            {story.title} · {index + 1}/{story.paragraphs.length}
-          </p>
-          <p className="paragraph-text">{story.paragraphs[index]}</p>
-        </article>
-      </div>
+      <article className="story-article" ref={articleRef}>
+        <p className="story-label">{story.title}</p>
+        {story.paragraphs.map((paragraph, index) => (
+          <p className="story-paragraph" key={`${story.slug}-${index}`}>{paragraph}</p>
+        ))}
+      </article>
 
-      <footer className="reader-controls">
-        <button type="button" onClick={prev} disabled={index === 0}>Anterior</button>
-        <span className="reader-counter">{index + 1} / {story.paragraphs.length}</span>
-        {index === last ? (
-          <button type="button" onClick={onBack}>Terminar</button>
-        ) : (
-          <button type="button" onClick={next}>Siguiente</button>
-        )}
+      <footer className="article-end">
+        <span>Fin · {story.title}</span>
+        <button type="button" onClick={onBack}>Volver al índice</button>
       </footer>
     </main>
   );
