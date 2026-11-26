@@ -1,13 +1,37 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const source = path.resolve(
-  process.env.STORY_SOURCE ?? '/home/andresh/vauls/cuentos/data/stories.json',
-);
-const target = path.resolve('src/data/stories.json');
+const sourceRoot = path.resolve(process.env.STORY_SOURCE ?? '/home/andresh/vauls/cuentos');
+const sourceData = path.join(sourceRoot, 'data', 'stories.json');
+const motifSource = path.join(sourceRoot, 'motifs');
+const targetData = path.resolve('src/data/stories.json');
+const targetMotifs = path.resolve('public/motifs');
 
-if (!fs.existsSync(source)) throw new Error(`missing ${source}`);
-fs.mkdirSync(path.dirname(target), { recursive: true });
-fs.copyFileSync(source, target);
-const data = JSON.parse(fs.readFileSync(target, 'utf8'));
-console.log(`Synced ${data.stories.length} stories`);
+function svgFromTypst(text) {
+  const line = text.split('\n').find((candidate) => candidate.includes('let svg = '));
+  if (!line) throw new Error('Typst motif has no svg expression');
+  const expression = line
+    .slice(line.indexOf('let svg = ') + 'let svg = '.length)
+    .replaceAll('ink', '"#6d2026"')
+    .replaceAll('alpha', '"1"');
+  const parts = [...expression.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((match) => match[1]);
+  if (parts.length === 0) throw new Error('Typst motif has no string literal');
+  return parts.join('').replace(/\\"/g, '"');
+}
+
+if (!fs.existsSync(sourceData)) throw new Error(`missing ${sourceData}`);
+const data = JSON.parse(fs.readFileSync(sourceData, 'utf8'));
+fs.mkdirSync(path.dirname(targetData), { recursive: true });
+fs.mkdirSync(targetMotifs, { recursive: true });
+fs.copyFileSync(sourceData, targetData);
+
+const slugs = [...data.stories.map((story) => story.slug), '_default'];
+for (const slug of slugs) {
+  const source = path.join(motifSource, `${slug}.typ`);
+  if (!fs.existsSync(source)) throw new Error(`missing motif source: ${source}`);
+  fs.writeFileSync(
+    path.join(targetMotifs, `${slug}.svg`),
+    svgFromTypst(fs.readFileSync(source, 'utf8')),
+  );
+}
+console.log(`Synced ${data.stories.length} stories and ${slugs.length} motifs`);

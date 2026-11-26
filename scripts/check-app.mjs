@@ -26,6 +26,7 @@ if (assets.length === 0) throw new Error('no JS bundle');
 const cssSource = fs.readFileSync('src/styles.css', 'utf8');
 const readerSource = fs.readFileSync('src/components/StoryReader.tsx', 'utf8');
 if (!readerSource.includes('story-article')) throw new Error('continuous article is missing');
+if (!readerSource.includes('motif-backdrop')) throw new Error('motif backdrop is missing');
 if (!readerSource.includes('IntersectionObserver')) throw new Error('reveal observer is missing');
 if (!readerSource.includes("addEventListener('scroll'")) throw new Error('scroll progress is missing');
 if (readerSource.includes('outgoing')) throw new Error('paging state remains');

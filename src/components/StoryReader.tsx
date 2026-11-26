@@ -74,6 +74,11 @@ export function StoryReader({ story, author, theme, onBack }: Props) {
   return (
     <main className="reader-page" style={style}>
       <div className="atmosphere" aria-hidden="true">
+        <img
+          className={`motif-backdrop motif-${story.slug}`}
+          src={`/motifs/${story.slug}.svg`}
+          alt=""
+        />
         <div className="glow glow-a" />
         <div className="glow glow-b" />
         <div className="atmosphere-grain" />

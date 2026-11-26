@@ -141,6 +141,27 @@ button:focus-visible {
   to { background-position: 16px 12px; }
 }
 
+.motif-backdrop {
+  position: absolute;
+  width: min(64vw, 720px);
+  height: auto;
+  opacity: 0.13;
+  filter: saturate(0.5);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform: translate3d(var(--parallax-x), var(--parallax-y), 0) rotate(-4deg);
+  animation: motif-drift 34s ease-in-out infinite alternate;
+}
+
+.motif-trenesmanzanas { top: 6%; right: -8%; }
+.motif-elultimodiaenbogota { top: 20%; left: -10%; transform: translate3d(var(--parallax-x), var(--parallax-y), 0) rotate(8deg); }
+.motif-el-ultimo-regalo { top: 2%; left: 12%; transform: translate3d(var(--parallax-x), var(--parallax-y), 0) rotate(-12deg); }
+
+@keyframes motif-drift {
+  from { margin-left: 0; margin-top: 0; }
+  to { margin-left: 2vw; margin-top: 3vh; }
+}
+
 .reader-header {
   position: sticky;
   top: 0;
@@ -244,6 +265,6 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .glow, .atmosphere-grain { animation: none !important; }
+  .glow, .atmosphere-grain, .motif-backdrop { animation: none !important; }
   .js-reveal .story-paragraph { opacity: 1; transform: none; }
 }

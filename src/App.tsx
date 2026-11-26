@@ -14,18 +14,18 @@ interface ReaderTheme {
 
 const themes: Record<string, ReaderTheme> = {
   'el-ultimo-regalo': {
-    paper: '#f0e7e5',
-    glow: 'rgba(120, 35, 45, 0.16)',
+    paper: '#f2e5e3',
+    glow: 'rgba(120, 35, 45, 0.24)',
     accent: '#6d2026',
   },
   elultimodiaenbogota: {
-    paper: '#f3e7d9',
-    glow: 'rgba(190, 120, 45, 0.18)',
+    paper: '#f4e6d5',
+    glow: 'rgba(190, 120, 45, 0.26)',
     accent: '#8a5a1d',
   },
   trenesmanzanas: {
-    paper: '#e9eef1',
-    glow: 'rgba(72, 105, 126, 0.18)',
+    paper: '#e8eef1',
+    glow: 'rgba(72, 105, 126, 0.28)',
     accent: '#3e5c6b',
   },
 };
