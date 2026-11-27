@@ -16,12 +16,22 @@ interface Props {
 
 export function StoryReader({ story, author, theme, onBack }: Props) {
   const [progress, setProgress] = useState(0);
+  const [focus, setFocus] = useState(false);
   const articleRef = useRef<HTMLElement | null>(null);
   const reduced = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches).current;
+  const last = story.paragraphs.length - 1;
+
+  const wordsLeft = story.paragraphs
+    .slice(progress >= 0.999 ? last + 1 : Math.floor(progress * story.paragraphs.length))
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const minutesLeft = Math.max(1, Math.round(wordsLeft / 180));
 
   useEffect(() => {
     window.scrollTo(0, 0);
     setProgress(0);
+    setFocus(false);
   }, [story.slug]);
 
   useEffect(() => {
@@ -40,7 +50,7 @@ export function StoryReader({ story, author, theme, onBack }: Props) {
 
   useEffect(() => {
     const article = articleRef.current;
-    if (!article || reduced) return;
+    if (!article || reduced || focus) return;
     article.classList.add('js-reveal');
     const observer = new IntersectionObserver(
       (entries) => {
@@ -58,21 +68,34 @@ export function StoryReader({ story, author, theme, onBack }: Props) {
       observer.disconnect();
       article.classList.remove('js-reveal');
     };
-  }, [story.slug, reduced]);
+  }, [story.slug, reduced, focus]);
+
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent): void => {
+      if (event.key === 'f' || event.key === 'F') {
+        setFocus((current) => !current);
+      } else if (event.key === 'Escape') {
+        if (focus) setFocus(false);
+        else onBack();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [focus, onBack]);
 
   const style = {
     '--accent': theme.accent,
     '--paper': theme.paper,
     '--glow': theme.glow,
-    '--scroll': reduced ? '0' : progress.toFixed(3),
-    '--parallax-x': reduced ? '0px' : `${(-40 * progress).toFixed(1)}px`,
-    '--parallax-y': reduced ? '0px' : `${(60 * progress).toFixed(1)}px`,
-    '--parallax-x-b': reduced ? '0px' : `${(30 * progress).toFixed(1)}px`,
-    '--parallax-y-b': reduced ? '0px' : `${(-50 * progress).toFixed(1)}px`,
+    '--scroll': reduced || focus ? '0' : progress.toFixed(3),
+    '--parallax-x': reduced || focus ? '0px' : `${(-40 * progress).toFixed(1)}px`,
+    '--parallax-y': reduced || focus ? '0px' : `${(60 * progress).toFixed(1)}px`,
+    '--parallax-x-b': reduced || focus ? '0px' : `${(30 * progress).toFixed(1)}px`,
+    '--parallax-y-b': reduced || focus ? '0px' : `${(-50 * progress).toFixed(1)}px`,
   } as CSSProperties;
 
   return (
-    <main className="reader-page" style={style}>
+    <main className={`reader-page${focus ? ' focus-mode' : ''}`} style={style}>
       <div className="atmosphere" aria-hidden="true">
         <img
           className={`motif-backdrop motif-${story.slug}`}
@@ -86,8 +109,17 @@ export function StoryReader({ story, author, theme, onBack }: Props) {
 
       <header className="reader-header">
         <button type="button" className="back-button" onClick={onBack}>← Volver</button>
+        <button
+          type="button"
+          className="focus-toggle"
+          aria-pressed={focus}
+          onClick={() => setFocus((current) => !current)}
+        >
+          {focus ? 'Salir de foco' : 'Foco'}
+        </button>
         <span className="reader-title">{story.title}</span>
         <span className="reader-author">{author}</span>
+        <span className="reader-time">≈ {minutesLeft} min restantes</span>
       </header>
 
       <div className="reader-progress" aria-hidden="true">

@@ -44,4 +44,8 @@ if (!cssSource.includes('@keyframes grain-shift')) throw new Error('grain animat
 const indexSource = fs.readFileSync('src/components/StoryIndex.tsx', 'utf8');
 if (indexSource.includes('Tres cuentos')) throw new Error('story count is hardcoded');
 if (!indexSource.includes('data.stories.length')) throw new Error('story count is not dynamic');
+if (!readerSource.includes('Foco')) throw new Error('focus toggle is missing');
+if (!readerSource.includes('minutesLeft')) throw new Error('time-remaining cue is missing');
+if (!cssSource.includes('focus-mode')) throw new Error('focus mode styles are missing');
+if (!cssSource.includes('::first-letter')) throw new Error('drop cap is missing');
 console.log('OK: editorial React reader builds cleanly');

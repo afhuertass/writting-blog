@@ -167,7 +167,7 @@ button:focus-visible {
   top: 0;
   z-index: 3;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto auto 1fr auto auto;
   align-items: center;
   gap: 1rem;
   padding: 1rem 0;
@@ -175,6 +175,15 @@ button:focus-visible {
   border-bottom: 1px solid var(--rule);
   font-size: 0.85rem;
 }
+.focus-toggle {
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+}
+.reader-time { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); }
 .back-button {
   border: 0;
   background: transparent;
@@ -220,6 +229,14 @@ button:focus-visible {
   hyphens: auto;
 }
 
+.story-article .story-label + .story-paragraph::first-letter {
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.82;
+  padding-right: 0.12em;
+  color: var(--accent);
+}
+
 .js-reveal .story-paragraph {
   opacity: 0;
   transform: translateY(18px);
@@ -257,10 +274,38 @@ button:focus-visible {
 @media (max-width: 700px) {
   .story-row { grid-template-columns: 2.5rem 1fr 1.5rem; }
   .story-meta { display: none; }
-  .reader-header { grid-template-columns: auto 1fr; }
-  .reader-author { display: none; }
+  .reader-header { grid-template-columns: auto auto 1fr; }
+  .reader-author, .reader-time { display: none; }
   .story-paragraph { font-size: 1.1rem; text-align: left; }
   .article-end { flex-direction: column; align-items: flex-start; }
+}
+
+.reader-page.focus-mode {
+  background: #f4efe6;
+}
+.reader-page.focus-mode .atmosphere,
+.reader-page.focus-mode .reader-progress,
+.reader-page.focus-mode .back-button,
+.reader-page.focus-mode .reader-title,
+.reader-page.focus-mode .reader-author,
+.reader-page.focus-mode .reader-time,
+.reader-page.focus-mode .article-end {
+  display: none;
+}
+.reader-page.focus-mode .reader-header {
+  grid-template-columns: 1fr;
+  background: transparent;
+  border-bottom: 0;
+}
+.reader-page.focus-mode .focus-toggle { justify-self: end; }
+.reader-page.focus-mode .story-article {
+  max-width: 62ch;
+  margin-top: 12vh;
+}
+.reader-page.focus-mode .story-paragraph {
+  font-size: clamp(1.25rem, 2.2vw, 1.62rem);
+  line-height: 1.8;
+  margin-bottom: 1.9em;
 }
 
 @media (prefers-reduced-motion: reduce) {
