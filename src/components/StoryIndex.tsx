@@ -14,7 +14,7 @@ export function StoryIndex({ data, onSelect }: Props) {
   return (
     <main className="index-page">
       <header className="index-header">
-        <p className="eyebrow">Tres cuentos</p>
+        <p className="eyebrow">{data.stories.length} cuentos</p>
         <h1>{data.title}</h1>
         <p className="author">{data.author}</p>
       </header>

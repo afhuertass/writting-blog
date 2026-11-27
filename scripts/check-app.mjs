@@ -41,4 +41,7 @@ if (!readerSource.includes("'--parallax-x'")) throw new Error('parallax offsets 
 if (!cssSource.includes('@keyframes drift-a')) throw new Error('glow drift animation is missing');
 if (!cssSource.includes('@keyframes grain-shift')) throw new Error('grain animation is missing');
 
+const indexSource = fs.readFileSync('src/components/StoryIndex.tsx', 'utf8');
+if (indexSource.includes('Tres cuentos')) throw new Error('story count is hardcoded');
+if (!indexSource.includes('data.stories.length')) throw new Error('story count is not dynamic');
 console.log('OK: editorial React reader builds cleanly');
