@@ -27,7 +27,8 @@ fs.copyFileSync(sourceData, targetData);
 
 const slugs = [...data.stories.map((story) => story.slug), '_default'];
 for (const slug of slugs) {
-  const source = path.join(motifSource, `${slug}.typ`);
+  let source = path.join(motifSource, `${slug}.typ`);
+  if (!fs.existsSync(source)) source = path.join(motifSource, '_default.typ');
   if (!fs.existsSync(source)) throw new Error(`missing motif source: ${source}`);
   fs.writeFileSync(
     path.join(targetMotifs, `${slug}.svg`),
