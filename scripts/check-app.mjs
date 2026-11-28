@@ -54,4 +54,9 @@ if (!readerSource.includes('story-kicker')) throw new Error('article metadata ki
 const typesSource = fs.readFileSync('src/types.ts', 'utf8');
 if (!typesSource.includes('summary?')) throw new Error('story metadata types are missing');
 if (!cssSource.includes('max-width: min(68rem, 90vw)')) throw new Error('reading column is still narrow');
+if (!indexSource.includes('masthead-meta')) throw new Error('issue label was not moved');
+if (indexSource.includes('issue-label')) throw new Error('eyebrow above masthead remains');
+if (!indexSource.includes('keydown')) throw new Error('number shortcuts are missing');
+if (!cssSource.includes('--muted: #5f574d')) throw new Error('muted text contrast is not fixed');
+if (!cssSource.includes('grid-template-columns: 44px 1fr')) throw new Error('mobile TOC is not stacked');
 console.log('OK: editorial React reader builds cleanly');

@@ -2,14 +2,16 @@
   --paper: #f4efe6;
   --ink: #1e1712;
   --accent: #6d2026;
-  --muted: #7a7268;
+  --muted: #5f574d;
   --rule: rgba(30, 23, 18, 0.16);
   font-family: 'Libertinus Serif', Georgia, serif;
   color: var(--ink);
   background: var(--paper);
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-color: var(--muted) transparent; scrollbar-width: thin; }
+
+::selection { background: rgba(109, 32, 38, 0.18); color: var(--ink); }
 
 body {
   margin: 0;
@@ -36,22 +38,22 @@ button:focus-visible {
   padding: clamp(2.5rem, 7vh, 6rem) clamp(1.2rem, 5vw, 4rem) 5rem;
 }
 .masthead { border-top: 6px solid var(--ink); padding-top: 1.4rem; margin-bottom: 4rem; }
-.issue-label { margin: 0 0 1.2rem; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); }
+.masthead-meta { margin: 1.2rem 0 0; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
 .masthead h1 { margin: 0; font-size: clamp(3rem, 11vw, 8rem); font-weight: 400; line-height: 0.9; letter-spacing: -0.04em; }
 .masthead-author { margin: 1.2rem 0 0; font-style: italic; color: var(--muted); }
 .issue-note { max-width: 46ch; margin: 2rem 0 0; font-size: 1.05rem; line-height: 1.6; }
 .contents-heading { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: 0.6rem; margin-bottom: 1.5rem; }
 .contents-heading h2 { margin: 0; font-size: 1.3rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
-.contents-heading span { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; }
+.contents-heading span { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
 .toc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
 .toc-row { width: 100%; display: grid; grid-template-columns: 56px 1fr auto; gap: 1rem; padding: 1.5rem 0; border: 0; border-bottom: 1px solid var(--rule); background: transparent; text-align: left; align-items: start; }
 .toc-plate { width: 52px; height: 52px; object-fit: contain; opacity: 0.75; }
 .toc-body { display: flex; flex-direction: column; gap: 0.35rem; }
 .toc-number { font-size: 0.7rem; letter-spacing: 0.16em; color: var(--accent); }
 .toc-title { font-size: clamp(1.25rem, 2.5vw, 1.8rem); line-height: 1.15; }
-.toc-tags { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.toc-tags { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .toc-summary { font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
-.toc-meta { font-size: 0.7rem; color: var(--muted); }
+.toc-meta { font-size: 0.75rem; color: var(--muted); }
 .toc-arrow { color: var(--accent); font-size: 1.2rem; }
 .issue-footer { display: flex; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 1.2rem; margin-top: 4rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 
@@ -261,7 +263,12 @@ button:focus-visible {
 .article-end button:hover { background: var(--accent); color: var(--paper); }
 
 @media (max-width: 700px) {
+  .index-page { padding-left: 1rem; padding-right: 1rem; }
   .toc-list { grid-template-columns: 1fr; }
+  .toc-row { grid-template-columns: 44px 1fr; gap: 0.75rem; }
+  .toc-plate { width: 40px; height: 40px; }
+  .toc-arrow { display: none; }
+  .toc-summary, .toc-tags { overflow-wrap: anywhere; }
   .issue-footer { flex-direction: column; gap: 0.4rem; }
   .reader-header { grid-template-columns: auto auto 1fr; }
   .reader-author, .reader-time { display: none; }

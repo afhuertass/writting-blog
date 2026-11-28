@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { BookData, Story } from '../types';
 
 interface Props {
@@ -11,21 +12,31 @@ function readingMinutes(story: Story): number {
 }
 
 export function StoryIndex({ data, onSelect }: Props) {
+  useEffect(() => {
+    const handleKey = (event: KeyboardEvent): void => {
+      const index = Number(event.key) - 1;
+      if (index >= 0 && index < data.stories.length) onSelect(data.stories[index]);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [data.stories, onSelect]);
+
   return (
     <main className="index-page">
       <header className="masthead">
-        <p className="issue-label">Nº 1 · {data.stories.length} cuentos</p>
         <h1>{data.title}</h1>
         <p className="masthead-author">{data.author}</p>
+        <p className="masthead-meta">Nº 1 · {data.stories.length} cuentos · Archivo 2026</p>
         <p className="issue-note">
-          Relatos de tránsito, memoria y vacío cósmico. Una edición para leer despacio.
+          {data.stories.length} relatos entre estaciones, naves y bares: cartas que no llegan,
+          ciclos que se repiten y despedidas que nadie pronuncia del todo.
         </p>
       </header>
 
       <section className="contents">
         <div className="contents-heading">
           <h2>Índice</h2>
-          <span>Edición 01</span>
+          <span>Pulsa 1–{data.stories.length} para abrir</span>
         </div>
         <ol className="toc-list">
           {data.stories.map((story, index) => (
@@ -51,7 +62,7 @@ export function StoryIndex({ data, onSelect }: Props) {
 
       <footer className="issue-footer">
         <span>{data.author}</span>
-        <span>Archivo de ficción · Edición 01</span>
+        <span>Archivo de ficción · 2026</span>
       </footer>
     </main>
   );
