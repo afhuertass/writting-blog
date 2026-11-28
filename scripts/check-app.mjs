@@ -53,4 +53,5 @@ if (!readerSource.includes('nextStory')) throw new Error('next-story link is mis
 if (!readerSource.includes('story-kicker')) throw new Error('article metadata kicker is missing');
 const typesSource = fs.readFileSync('src/types.ts', 'utf8');
 if (!typesSource.includes('summary?')) throw new Error('story metadata types are missing');
+if (!cssSource.includes('max-width: min(68rem, 90vw)')) throw new Error('reading column is still narrow');
 console.log('OK: editorial React reader builds cleanly');

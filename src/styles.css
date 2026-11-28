@@ -191,7 +191,7 @@ button:focus-visible {
 .story-article {
   position: relative;
   z-index: 1;
-  max-width: 68ch;
+  max-width: min(68rem, 90vw);
   margin: clamp(3rem, 9vh, 6rem) auto;
 }
 
@@ -288,7 +288,7 @@ button:focus-visible {
 }
 .reader-page.focus-mode .focus-toggle { justify-self: end; }
 .reader-page.focus-mode .story-article {
-  max-width: 62ch;
+  max-width: min(58rem, 88vw);
   margin-top: 12vh;
 }
 .reader-page.focus-mode .story-paragraph {
