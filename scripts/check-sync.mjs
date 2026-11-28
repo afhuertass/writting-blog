@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
 const data = JSON.parse(fs.readFileSync('src/data/stories.json', 'utf8'));
-if (data.title !== 'Otros cuentos' || data.author !== 'Andrés Huertas') {
+if (data.title !== 'Blog literario' || data.author !== 'Andrés Huertas') {
   throw new Error('unexpected book metadata');
 }
 if (!Array.isArray(data.stories) || data.stories.length === 0) {
