@@ -59,4 +59,8 @@ if (indexSource.includes('issue-label')) throw new Error('eyebrow above masthead
 if (!indexSource.includes('keydown')) throw new Error('number shortcuts are missing');
 if (!cssSource.includes('--muted: #5f574d')) throw new Error('muted text contrast is not fixed');
 if (!cssSource.includes('grid-template-columns: 44px 1fr')) throw new Error('mobile TOC is not stacked');
+const storiesData = JSON.parse(fs.readFileSync('src/data/stories.json', 'utf8'));
+if (storiesData.title !== 'Blog literario') throw new Error('site title was not renamed');
+if (html.includes('Otros cuentos')) throw new Error('old title remains in HTML');
+if (!html.includes('Blog literario')) throw new Error('new title is missing from HTML');
 console.log('OK: editorial React reader builds cleanly');
