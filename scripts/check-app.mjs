@@ -30,7 +30,6 @@ if (!readerSource.includes('motif-backdrop')) throw new Error('motif backdrop is
 if (!readerSource.includes('IntersectionObserver')) throw new Error('reveal observer is missing');
 if (!readerSource.includes("addEventListener('scroll'")) throw new Error('scroll progress is missing');
 if (readerSource.includes('outgoing')) throw new Error('paging state remains');
-if (readerSource.includes('Siguiente')) throw new Error('Next button remains');
 const appSource = fs.readFileSync('src/App.tsx', 'utf8');
 if (!appSource.includes('theme=')) throw new Error('per-story themes are not supplied');
 if (!cssSource.includes('var(--glow)')) throw new Error('story background glow is missing');
@@ -48,4 +47,10 @@ if (!readerSource.includes('Foco')) throw new Error('focus toggle is missing');
 if (!readerSource.includes('minutesLeft')) throw new Error('time-remaining cue is missing');
 if (!cssSource.includes('focus-mode')) throw new Error('focus mode styles are missing');
 if (!cssSource.includes('::first-letter')) throw new Error('drop cap is missing');
+if (!indexSource.includes('toc-row')) throw new Error('table of contents is missing');
+if (!indexSource.includes('toc-summary')) throw new Error('story summaries are missing');
+if (!readerSource.includes('nextStory')) throw new Error('next-story link is missing');
+if (!readerSource.includes('story-kicker')) throw new Error('article metadata kicker is missing');
+const typesSource = fs.readFileSync('src/types.ts', 'utf8');
+if (!typesSource.includes('summary?')) throw new Error('story metadata types are missing');
 console.log('OK: editorial React reader builds cleanly');

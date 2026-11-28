@@ -11,10 +11,12 @@ interface Props {
   story: Story;
   author: string;
   theme: ReaderTheme;
+  nextStory: Story | null;
   onBack: () => void;
+  onNext: () => void;
 }
 
-export function StoryReader({ story, author, theme, onBack }: Props) {
+export function StoryReader({ story, author, theme, nextStory, onBack, onNext }: Props) {
   const [progress, setProgress] = useState(0);
   const [focus, setFocus] = useState(false);
   const articleRef = useRef<HTMLElement | null>(null);
@@ -127,7 +129,13 @@ export function StoryReader({ story, author, theme, onBack }: Props) {
       </div>
 
       <article className="story-article" ref={articleRef}>
-        <p className="story-label">{story.title}</p>
+        <p className="story-kicker">
+          {story.system ? `Sistema ${story.system}` : 'Cuento'}
+          {story.anchor ? ` · Ancla ${story.anchor}` : ''}
+        </p>
+        <h1 className="article-title">{story.title}</h1>
+        <p className="article-byline">{author}</p>
+        {story.summary && <p className="article-standfirst">{story.summary}</p>}
         {story.paragraphs.map((paragraph, index) => (
           <p className="story-paragraph" key={`${story.slug}-${index}`}>{paragraph}</p>
         ))}
@@ -135,7 +143,12 @@ export function StoryReader({ story, author, theme, onBack }: Props) {
 
       <footer className="article-end">
         <span>Fin · {story.title}</span>
-        <button type="button" onClick={onBack}>Volver al índice</button>
+        <div className="article-end-actions">
+          <button type="button" onClick={onBack}>Índice</button>
+          {nextStory && (
+            <button type="button" onClick={onNext}>Siguiente: {nextStory.title} →</button>
+          )}
+        </div>
       </footer>
     </main>
   );

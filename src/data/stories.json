@@ -6,6 +6,10 @@
     {
       "slug": "el-ultimo-regalo",
       "title": "El último regalo",
+      "system": null,
+      "anchor": null,
+      "summary": null,
+      "order": null,
       "paragraphs": [
         "Llegó a esta tierra, vistiendo atuendos de mendigo, con ojos rojos incandescentes, satisfecho de poner entre él y los viejos cazadores un océano de distancia. Llegó en la noche, lejos de escrutinios y preguntas, bajo las sombras de galeones reales, atracados en malecones interminables y tierra húmeda que regresa cada pisada en profundos crujidos de suelo santo que se quiebra. Qué largo viaje, atrapado por un océano interminable, una cubierta que se balancea en oscilaciones pendulares que no tendrán fin, bajo un manto de estrellas que podrían brindar entretenimiento a astrónomos y contadores hasta el fin de los tiempos, y un camarote, que fluctúa cada noche, una cama vacía, dos camas vacías, una reserva de alimento que se agota. De ellos aprendió mucho, y en las noches, cuando todo parecía cerca del final, escuchó con cautela sus plegarias, y las aprendió y tradujo a múltiples lenguas, todo regresa siempre, a rogar por la vida.",
         "En el puerto, se pregunta el maestro de muelles cómo llegó hasta allí, y que dónde están todos los otros, milagros, dice, mientras la luz de la luna ilumina en sus labios los restos de una última comida a bordo. Este barco, mejor quemarlo, le dice, y el maestro de muelles, que ha visto horrores descender de los barcos, se persigna con la precisión perfecta para salvar su vida esta noche. Y que Dios te bendiga, dice, mientras enseña la camándula que cuelga del cuello. Se pierde de nuevo entre las sombras, buscando un lugar donde reposar mientras el sol y la humedad del Caribe desafían sus instintos, aquí no lo van a encontrar.",
@@ -18,6 +22,10 @@
     {
       "slug": "el-mensajero",
       "title": "El Mensajero",
+      "system": "epsilon-12",
+      "anchor": "estacion",
+      "summary": "Un cartero cósmico despierta ante una estrella roja, una estación de carga y la tragedia de una misión fallida.",
+      "order": 1,
       "paragraphs": [
         "Son esos momentos, los que todo lo valen. En la ventana, mientras la estrella se hace cada vez más grande, el Mensajero se sacude el pesado sueño. Lentamente, la estrella roja, el planeta abandonado y la diminuta estación de carga entran en foco, y despacio, poco a poco, mientras va despertando y la conciencia del tiempo y lugar vuelven a él, mientras se van desenredando los protocolos en su cabeza y las instrucciones y manuales vuelven a su memoria, como un viejo himno aprendido en la infancia, lentamente vuelve el deseo de ver las cartas. Y hubiera seguido atrapado en esos sueños, de no ser por la alarma. La paz, a la que tan acostumbrado está, se ve interrumpida por el sonido de las alarmas y sirenas; las luces amarillas se convierten en parpadeantes luces rojas y la apacible vista del infinito, en problemas.",
         "Sistemas de acoplamiento comprometidos. Activar protocolo manual.",
@@ -34,6 +42,10 @@
     {
       "slug": "elultimodiaenbogota",
       "title": "El último día de Paula en Bogotá",
+      "system": null,
+      "anchor": null,
+      "summary": null,
+      "order": null,
       "paragraphs": [
         "Con el ruido de una calle que nunca duerme, Paula despierta.",
         "La fría madrugada de la ciudad la recibe como es usual. A su lado, él aún duerme. Él, sumido en la placidez del sueño, él, que lentamente se instauró en su vida, sus días y rutinas, comparte con cautela una cama que por tanto tiempo fue solo para uno. Ahora la deja sola, las madrugadas son solo de Paula. Abre bien los ojos, despierta y se sacude la noche sin sueños ni pesadillas. Ahora, sentada en el borde de la cama, contempla las actividades del día. El trabajo que puede esperar, y el que no, la llamada a su madre y padre que cada día la reconocen menos en los pequeños píxeles de celular, eso y la compras festivas, que como otros años ha dejado para último minuto. Respira la lenta madrugada, que no es del todo quietud. En la calle taxis y carros pasan con la velocidad que permiten las horas de la madrugada en Bogotá. Perros ladran a la distancia y familiares luces amarillas bañan callejones y andenes. Respira muy profundo, como hace cada vez que nadie la observa y tiene ocasión de permitirse un suspiro que podría llegar a elicitar preguntas. Está lista.",
@@ -71,6 +83,10 @@
     {
       "slug": "nunca-encontramos-a-los-otros",
       "title": "Nunca encontramos a los otros",
+      "system": "hades-1",
+      "anchor": "nave",
+      "summary": "El diario de un teniente de la nave generacional Hades I, dormido entre siglos, buscando a los otros.",
+      "order": 4,
       "paragraphs": [
         "Han pasado cerca de cinco años desde la migración. He despertado una docena de veces. En el manual de instrucciones dice que es normal, que los primeros 10 a 20 años son de acostumbrarse al proceso y que, eventualmente, el despertarse de forma involuntaria será menos frecuente, y el deseo de dormir, más fuerte que cualquier otra cosa.",
         "El puente de mando, el comedor, los cuarteles y salas permanecen ocupados. Creo que despierto cada tres o cuatro meses y a mi alrededor el aire es vibrante; los humores de celebración se mezclan con las largas charlas sobre la vida que a gran velocidad se va quedando atrás. Las salas llenas, la música, las amistades florecen con facilidad en esta nave donde todos tenemos una cosa en común.",
@@ -113,6 +129,10 @@
     {
       "slug": "paula-en-el-fin-del-mundo",
       "title": "Paula en el fin del mundo",
+      "system": "epsilon-12",
+      "anchor": "estacion",
+      "summary": "Una camarera estelar despierta al final de cada Ciclo en la estación Epsilon-12, donde cada vez quedan menos.",
+      "order": 2,
       "paragraphs": [
         "Paula siente el final de cada Ciclo en sus huesos. Y aunque duerme, los síntomas se empiezan a notar en sus sueños. No puede explicarlo, y tampoco es que haya quien le pregunte, pero en medio del letargo criogénico, sus sueños se empiezan a llenar de las luces y sonidos que marcan el final de cada Ciclo.",
         "Cuando despierta, las cosas están en el lugar de siempre. En la estación espacial de servicio hay solo un habitante. Mientras duerme, la estación es ocupada por robots de mantenimiento y limpieza. Conforme el final del Ciclo se acerca, los temporizadores al interior de la estación se activan, los sistemas de preservación terminan su proceso de suspensión, el sueño de Paula termina.",
@@ -129,6 +149,10 @@
     {
       "slug": "un-coctel-para-regresar-a-casa",
       "title": "Un cóctel para regresar a casa",
+      "system": "solea",
+      "anchor": "bar",
+      "summary": "Una última cita en un bar junto a una estrella amarilla, durante un tránsito planetario.",
+      "order": 3,
       "paragraphs": [
         "Pocas personas se arreglan tan bien para una última cita. Ella viste de rojo. Cree que hará una buena combinación con la estrella. Él tomó más tiempo que de costumbre en prepararse, pero eventualmente se decidió por el saco azul y camisa azul aguamarina; en su muñeca luce un brillante reloj. Ella resolvió usar los tacones largos, esos que generan un sonido especial contra el metal de la estación, un sonido que recuerda a un metal muy viejo que continúa vibrando largamente luego de un golpe ligero. Sus pasos hacen eco por el pasillo que del punto de descarga conduce al bar. Él llegó con anticipación y ya la espera adentro; ella suspira mientras baja de la nave, suspira mientras mira el enorme ventanal, donde la brillante estrella desafía la infinidad del espacio.",
         "La nave abandona el punto de descarga. La estrella amarilla brilla en la distancia, aunque aquí adentro todas las luces son artificiales. Ella tiene por delante el largo pasillo alfombrado, el pasillo da al ventanal de cristal, donde la estrella siempre está presente. El camino es más largo de lo que esperaba, ahora solo debe seguir la instrucción y caminar. Camina, su paso es firme. El sonido metálico y rechinante de la zona de carga da paso a los tacones rozando el fino alfombrado. Suave, delicado; sus pasos no se sienten más y pronto, el caos del hangar es reemplazado por algo similar al silencio.",
@@ -152,6 +176,10 @@
     {
       "slug": "trenesmanzanas",
       "title": "Trenes y Manzanas",
+      "system": null,
+      "anchor": null,
+      "summary": null,
+      "order": null,
       "paragraphs": [
         "A las 5 de la mañana, faltan pocos minutos para que salga el primer tren.",
         "Afuera, la ciudad duerme bajo un manto de suave nieve. Para ellos, una noche más de innumerables inviernos; para mí, en esos días, el acontecimiento de toda una vida. Nevaba cuando aterricé en la ciudad, cuando bajé mis maletas del taxi y cuando este se fue sin darse cuenta de que la dirección era incorrecta. Pero ahora es un tiempo distinto: es cerca de la medianoche, en una extraña casa club. La nieve persiste. Ahora, la nieve se pega a los vidrios de la ventana, lentamente acumulada en estratos que marcan el tiempo, la distancia a casa, la ausencia de viento que detenga los blancos cristales, que poco a poco ocultan una luz de neón que brilla desde el otro lado de la calle.",

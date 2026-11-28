@@ -1,18 +1,16 @@
 import { useState } from 'react';
 import { StoryIndex } from './components/StoryIndex';
-import { StoryReader } from './components/StoryReader';
+import { StoryReader, type ReaderTheme } from './components/StoryReader';
 import book from './data/stories.json';
 import type { BookData, Story } from './types';
 
 const data = book as BookData;
+const stories = [...data.stories].sort(
+  (a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title, 'es'),
+);
+const orderedBook: BookData = { ...data, stories };
 
-interface ReaderTheme {
-  paper: string;
-  glow: string;
-  accent: string;
-}
-
-const themes: Record<string, ReaderTheme> = {
+const accents: Record<string, ReaderTheme> = {
   'el-ultimo-regalo': {
     paper: '#f2e5e3',
     glow: 'rgba(120, 35, 45, 0.24)',
@@ -34,15 +32,25 @@ export default function App() {
   const [selected, setSelected] = useState<Story | null>(null);
 
   if (!selected) {
-    return <StoryIndex data={data} onSelect={setSelected} />;
+    return <StoryIndex data={orderedBook} onSelect={setSelected} />;
   }
+
+  const index = stories.findIndex((story) => story.slug === selected.slug);
+  const nextStory = stories[index + 1] ?? null;
+  const theme: ReaderTheme = accents[selected.slug] ?? {
+    paper: '#f4efe6',
+    glow: 'rgba(109, 32, 38, 0.16)',
+    accent: '#6d2026',
+  };
 
   return (
     <StoryReader
       story={selected}
       author={data.author}
-      theme={themes[selected.slug] ?? themes['el-ultimo-regalo']}
+      theme={theme}
+      nextStory={nextStory}
       onBack={() => setSelected(null)}
+      onNext={() => nextStory && setSelected(nextStory)}
     />
   );
 }
