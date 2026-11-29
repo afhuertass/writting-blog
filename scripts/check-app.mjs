@@ -84,4 +84,9 @@ if (!fs.existsSync('public/favicon.svg')) throw new Error('favicon.svg is missin
 const faviconSource = fs.readFileSync('public/favicon.svg', 'utf8');
 if (faviconSource.includes('<g')) throw new Error('favicon group paths may not render');
 if (!fs.existsSync('public/apple-touch-icon.png')) throw new Error('apple-touch-icon.png is missing');
+if (!fs.existsSync('src/scenes.ts')) throw new Error('scene map is missing');
+if (!snowSource.includes('scene:')) throw new Error('snow layer has no scene prop');
+if (!snowSource.includes('ctx.ellipse')) throw new Error('space scene is missing');
+if (!snowSource.includes('forest')) throw new Error('forest scene is missing');
+if (!appSource.includes('sceneForSlug')) throw new Error('story scenes are not selected');
 console.log('OK: editorial React reader builds cleanly');

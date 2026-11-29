@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { SnowLayer } from './components/SnowLayer';
 import { StoryIndex } from './components/StoryIndex';
 import { StoryReader, type ReaderTheme } from './components/StoryReader';
+import { sceneForSlug } from './scenes';
 import book from './data/stories.json';
 import type { BookData, Story } from './types';
 
@@ -54,7 +55,7 @@ export default function App() {
 
   return (
     <>
-      <SnowLayer />
+      <SnowLayer scene={sceneForSlug(selected?.slug ?? null)} />
       {!selected ? (
         <StoryIndex data={orderedBook} onSelect={openStory} />
       ) : (
