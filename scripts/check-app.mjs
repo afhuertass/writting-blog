@@ -64,4 +64,8 @@ if (storiesData.title !== 'Blog literario') throw new Error('site title was not 
 if (html.includes('Otros cuentos')) throw new Error('old title remains in HTML');
 if (!html.includes('Blog literario')) throw new Error('new title is missing from HTML');
 if (!/\.masthead-author\s*\{[^}]*font-size:\s*clamp\(1\.3rem/.test(cssSource)) throw new Error('author name is not prominent');
+if (!appSource.includes('pushState')) throw new Error('URL state is not pushed');
+if (!appSource.includes('popstate')) throw new Error('browser back/forward is not handled');
+if (!readerSource.includes('Copiar enlace')) throw new Error('copy-link button is missing');
+if (!readerSource.includes('navigator.clipboard')) throw new Error('clipboard copy is missing');
 console.log('OK: editorial React reader builds cleanly');

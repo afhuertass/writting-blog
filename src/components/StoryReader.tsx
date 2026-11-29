@@ -19,6 +19,7 @@ interface Props {
 export function StoryReader({ story, author, theme, nextStory, onBack, onNext }: Props) {
   const [progress, setProgress] = useState(0);
   const [focus, setFocus] = useState(false);
+  const [copied, setCopied] = useState(false);
   const articleRef = useRef<HTMLElement | null>(null);
   const reduced = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches).current;
   const last = story.paragraphs.length - 1;
@@ -29,6 +30,16 @@ export function StoryReader({ story, author, theme, nextStory, onBack, onNext }:
     .split(/\s+/)
     .filter(Boolean).length;
   const minutesLeft = Math.max(1, Math.round(wordsLeft / 180));
+
+  const copyLink = async (): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      window.prompt('Copia este enlace', window.location.href);
+    }
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -118,6 +129,9 @@ export function StoryReader({ story, author, theme, nextStory, onBack, onNext }:
           onClick={() => setFocus((current) => !current)}
         >
           {focus ? 'Salir de foco' : 'Foco'}
+        </button>
+        <button type="button" className="copy-link" onClick={copyLink}>
+          {copied ? 'Copiado' : 'Copiar enlace'}
         </button>
         <span className="reader-title">{story.title}</span>
         <span className="reader-author">{author}</span>

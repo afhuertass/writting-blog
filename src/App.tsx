@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StoryIndex } from './components/StoryIndex';
 import { StoryReader, type ReaderTheme } from './components/StoryReader';
 import book from './data/stories.json';
@@ -11,28 +11,38 @@ const stories = [...data.stories].sort(
 const orderedBook: BookData = { ...data, stories };
 
 const accents: Record<string, ReaderTheme> = {
-  'el-ultimo-regalo': {
-    paper: '#f2e5e3',
-    glow: 'rgba(120, 35, 45, 0.24)',
-    accent: '#6d2026',
-  },
-  elultimodiaenbogota: {
-    paper: '#f4e6d5',
-    glow: 'rgba(190, 120, 45, 0.26)',
-    accent: '#8a5a1d',
-  },
-  trenesmanzanas: {
-    paper: '#e8eef1',
-    glow: 'rgba(72, 105, 126, 0.28)',
-    accent: '#3e5c6b',
-  },
+  'el-ultimo-regalo': { paper: '#f2e5e3', glow: 'rgba(120, 35, 45, 0.24)', accent: '#6d2026' },
+  elultimodiaenbogota: { paper: '#f4e6d5', glow: 'rgba(190, 120, 45, 0.26)', accent: '#8a5a1d' },
+  trenesmanzanas: { paper: '#e8eef1', glow: 'rgba(72, 105, 126, 0.28)', accent: '#3e5c6b' },
 };
 
+function storyFromPath(): Story | null {
+  const match = window.location.pathname.match(/^\/cuento\/([^/]+)\/?$/);
+  if (!match) return null;
+  return stories.find((story) => story.slug === match[1]) ?? null;
+}
+
 export default function App() {
-  const [selected, setSelected] = useState<Story | null>(null);
+  const [selected, setSelected] = useState<Story | null>(() => storyFromPath());
+
+  useEffect(() => {
+    const handlePopState = (): void => setSelected(storyFromPath());
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const openStory = (story: Story): void => {
+    window.history.pushState({}, '', `/cuento/${story.slug}`);
+    setSelected(story);
+  };
+
+  const goIndex = (): void => {
+    window.history.pushState({}, '', '/');
+    setSelected(null);
+  };
 
   if (!selected) {
-    return <StoryIndex data={orderedBook} onSelect={setSelected} />;
+    return <StoryIndex data={orderedBook} onSelect={openStory} />;
   }
 
   const index = stories.findIndex((story) => story.slug === selected.slug);
@@ -49,8 +59,8 @@ export default function App() {
       author={data.author}
       theme={theme}
       nextStory={nextStory}
-      onBack={() => setSelected(null)}
-      onNext={() => nextStory && setSelected(nextStory)}
+      onBack={goIndex}
+      onNext={() => nextStory && openStory(nextStory)}
     />
   );
 }
