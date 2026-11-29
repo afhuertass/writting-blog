@@ -73,7 +73,8 @@ if (!appSource.includes('SnowLayer')) throw new Error('snow layer is not mounted
 const snowSource = fs.readFileSync('src/components/SnowLayer.tsx', 'utf8');
 if (!snowSource.includes('requestAnimationFrame')) throw new Error('snow does not animate');
 if (!snowSource.includes('visibilitychange')) throw new Error('snow does not pause on hidden tabs');
-if (!snowSource.includes("ctx.fillStyle = '#ffffff'")) throw new Error('snow flakes have no contrast');
+if (!snowSource.includes("ctx.fillStyle = '#1e1712'")) throw new Error('snow flakes are not dark');
+if (!snowSource.includes('r: 1.4 + Math.random() * 2.4')) throw new Error('snow flakes are not larger');
 if (!snowSource.includes('prefers-reduced-motion')) throw new Error('reduced motion is not handled');
 if (!snowSource.includes("addEventListener('change'")) throw new Error('reduced-motion changes are not handled');
 if (!cssSource.includes('.snow-layer')) throw new Error('snow canvas is not styled');

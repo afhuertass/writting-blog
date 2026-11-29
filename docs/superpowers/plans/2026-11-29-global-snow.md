@@ -73,16 +73,16 @@ export function SnowLayer() {
     const makeFlake = (initial: boolean): Flake => ({
       x: Math.random() * width,
       y: initial ? Math.random() * height : -8,
-      r: 0.9 + Math.random() * 2.2,
+      r: 1.4 + Math.random() * 2.4,
       vy: 10 + Math.random() * 22,
       vx: -5 + Math.random() * 10,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.22 + Math.random() * 0.32,
+      alpha: 0.14 + Math.random() * 0.24,
     });
 
     const draw = (): void => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#1e1712';
       for (const flake of flakes) {
         ctx.globalAlpha = flake.alpha;
         ctx.beginPath();
