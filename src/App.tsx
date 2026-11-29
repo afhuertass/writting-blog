@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { SnowLayer } from './components/SnowLayer';
 import { StoryIndex } from './components/StoryIndex';
 import { StoryReader, type ReaderTheme } from './components/StoryReader';
 import book from './data/stories.json';
@@ -14,6 +15,12 @@ const accents: Record<string, ReaderTheme> = {
   'el-ultimo-regalo': { paper: '#f2e5e3', glow: 'rgba(120, 35, 45, 0.24)', accent: '#6d2026' },
   elultimodiaenbogota: { paper: '#f4e6d5', glow: 'rgba(190, 120, 45, 0.26)', accent: '#8a5a1d' },
   trenesmanzanas: { paper: '#e8eef1', glow: 'rgba(72, 105, 126, 0.28)', accent: '#3e5c6b' },
+};
+
+const defaultTheme: ReaderTheme = {
+  paper: '#f4efe6',
+  glow: 'rgba(109, 32, 38, 0.16)',
+  accent: '#6d2026',
 };
 
 function storyFromPath(): Story | null {
@@ -41,26 +48,25 @@ export default function App() {
     setSelected(null);
   };
 
-  if (!selected) {
-    return <StoryIndex data={orderedBook} onSelect={openStory} />;
-  }
-
-  const index = stories.findIndex((story) => story.slug === selected.slug);
-  const nextStory = stories[index + 1] ?? null;
-  const theme: ReaderTheme = accents[selected.slug] ?? {
-    paper: '#f4efe6',
-    glow: 'rgba(109, 32, 38, 0.16)',
-    accent: '#6d2026',
-  };
+  const index = selected ? stories.findIndex((story) => story.slug === selected.slug) : -1;
+  const nextStory = selected ? stories[index + 1] ?? null : null;
+  const theme: ReaderTheme = selected ? accents[selected.slug] ?? defaultTheme : defaultTheme;
 
   return (
-    <StoryReader
-      story={selected}
-      author={data.author}
-      theme={theme}
-      nextStory={nextStory}
-      onBack={goIndex}
-      onNext={() => nextStory && openStory(nextStory)}
-    />
+    <>
+      <SnowLayer />
+      {!selected ? (
+        <StoryIndex data={orderedBook} onSelect={openStory} />
+      ) : (
+        <StoryReader
+          story={selected}
+          author={data.author}
+          theme={theme}
+          nextStory={nextStory}
+          onBack={goIndex}
+          onNext={() => nextStory && openStory(nextStory)}
+        />
+      )}
+    </>
   );
 }

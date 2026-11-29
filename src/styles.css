@@ -11,6 +11,17 @@
 
 * { box-sizing: border-box; scrollbar-color: var(--muted) transparent; scrollbar-width: thin; }
 
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+body.focus-active .snow-layer {
+  display: none;
+}
+
 ::selection { background: rgba(109, 32, 38, 0.18); color: var(--ink); }
 
 body {
@@ -33,6 +44,8 @@ button:focus-visible {
 }
 
 .index-page {
+  position: relative;
+  z-index: 2;
   max-width: 1080px;
   margin: 0 auto;
   padding: clamp(2.5rem, 7vh, 6rem) clamp(1.2rem, 5vw, 4rem) 5rem;
@@ -200,7 +213,7 @@ button:focus-visible {
 
 .story-article {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: min(68rem, 90vw);
   margin: clamp(3rem, 9vh, 6rem) auto;
 }
@@ -249,7 +262,7 @@ button:focus-visible {
 
 .article-end {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 68ch;
   margin: 0 auto 4rem;
   padding-top: 1.5rem;

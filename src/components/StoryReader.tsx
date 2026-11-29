@@ -20,6 +20,12 @@ export function StoryReader({ story, author, theme, nextStory, onBack, onNext }:
   const [progress, setProgress] = useState(0);
   const [focus, setFocus] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle('focus-active', focus);
+    return () => document.body.classList.remove('focus-active');
+  }, [focus]);
+
   const articleRef = useRef<HTMLElement | null>(null);
   const reduced = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches).current;
   const last = story.paragraphs.length - 1;

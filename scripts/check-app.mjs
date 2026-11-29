@@ -68,4 +68,12 @@ if (!appSource.includes('pushState')) throw new Error('URL state is not pushed')
 if (!appSource.includes('popstate')) throw new Error('browser back/forward is not handled');
 if (!readerSource.includes('Copiar enlace')) throw new Error('copy-link button is missing');
 if (!readerSource.includes('navigator.clipboard')) throw new Error('clipboard copy is missing');
+if (!fs.existsSync('src/components/SnowLayer.tsx')) throw new Error('snow layer is missing');
+if (!appSource.includes('SnowLayer')) throw new Error('snow layer is not mounted');
+const snowSource = fs.readFileSync('src/components/SnowLayer.tsx', 'utf8');
+if (!snowSource.includes('requestAnimationFrame')) throw new Error('snow does not animate');
+if (!snowSource.includes('visibilitychange')) throw new Error('snow does not pause on hidden tabs');
+if (!snowSource.includes('prefers-reduced-motion')) throw new Error('reduced motion is not handled');
+if (!snowSource.includes("addEventListener('change'")) throw new Error('reduced-motion changes are not handled');
+if (!cssSource.includes('.snow-layer')) throw new Error('snow canvas is not styled');
 console.log('OK: editorial React reader builds cleanly');
