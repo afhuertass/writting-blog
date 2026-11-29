@@ -62,7 +62,6 @@ if (!cssSource.includes('grid-template-columns: 44px 1fr')) throw new Error('mob
 const storiesData = JSON.parse(fs.readFileSync('src/data/stories.json', 'utf8'));
 if (storiesData.title !== 'Blog literario') throw new Error('site title was not renamed');
 if (html.includes('Otros cuentos')) throw new Error('old title remains in HTML');
-if (!html.includes('Blog literario')) throw new Error('new title is missing from HTML');
 if (!/\.masthead-author\s*\{[^}]*font-size:\s*clamp\(1\.3rem/.test(cssSource)) throw new Error('author name is not prominent');
 if (!appSource.includes('pushState')) throw new Error('URL state is not pushed');
 if (!appSource.includes('popstate')) throw new Error('browser back/forward is not handled');
@@ -78,4 +77,11 @@ if (!snowSource.includes('r: 1.4 + Math.random() * 2.4')) throw new Error('snow 
 if (!snowSource.includes('prefers-reduced-motion')) throw new Error('reduced motion is not handled');
 if (!snowSource.includes("addEventListener('change'")) throw new Error('reduced-motion changes are not handled');
 if (!cssSource.includes('.snow-layer')) throw new Error('snow canvas is not styled');
+if (!html.includes('<title>Blog Literario -- Andres H.</title>')) throw new Error('browser title is wrong');
+if (!html.includes('rel="icon"')) throw new Error('favicon link is missing');
+if (!html.includes('rel="apple-touch-icon"')) throw new Error('touch icon link is missing');
+if (!fs.existsSync('public/favicon.svg')) throw new Error('favicon.svg is missing');
+const faviconSource = fs.readFileSync('public/favicon.svg', 'utf8');
+if (faviconSource.includes('<g')) throw new Error('favicon group paths may not render');
+if (!fs.existsSync('public/apple-touch-icon.png')) throw new Error('apple-touch-icon.png is missing');
 console.log('OK: editorial React reader builds cleanly');
