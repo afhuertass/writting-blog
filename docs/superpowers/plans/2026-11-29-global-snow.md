@@ -73,16 +73,16 @@ export function SnowLayer() {
     const makeFlake = (initial: boolean): Flake => ({
       x: Math.random() * width,
       y: initial ? Math.random() * height : -8,
-      r: 0.6 + Math.random() * 1.7,
+      r: 0.9 + Math.random() * 2.2,
       vy: 10 + Math.random() * 22,
       vx: -5 + Math.random() * 10,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.12 + Math.random() * 0.28,
+      alpha: 0.22 + Math.random() * 0.32,
     });
 
     const draw = (): void => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#f4efe6';
+      ctx.fillStyle = '#ffffff';
       for (const flake of flakes) {
         ctx.globalAlpha = flake.alpha;
         ctx.beginPath();
@@ -101,7 +101,7 @@ export function SnowLayer() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.max(40, Math.min(100, Math.round((width * height) / 18000)));
+      const count = Math.max(50, Math.min(120, Math.round((width * height) / 12000)));
       flakes = Array.from({ length: count }, () => makeFlake(true));
       draw();
     };
