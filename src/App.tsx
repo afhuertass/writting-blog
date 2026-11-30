@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SnowLayer } from './components/SnowLayer';
+import { SnowToggle } from './components/SnowToggle';
 import { StoryIndex } from './components/StoryIndex';
 import { StoryReader, type ReaderTheme } from './components/StoryReader';
 import { sceneForSlug } from './scenes';
@@ -32,6 +33,7 @@ function storyFromPath(): Story | null {
 
 export default function App() {
   const [selected, setSelected] = useState<Story | null>(() => storyFromPath());
+  const [snow, setSnow] = useState(false);
 
   useEffect(() => {
     const handlePopState = (): void => setSelected(storyFromPath());
@@ -55,7 +57,8 @@ export default function App() {
 
   return (
     <>
-      <SnowLayer scene={sceneForSlug(selected?.slug ?? null)} />
+      {snow && <SnowLayer scene={sceneForSlug(selected?.slug ?? null)} />}
+      <SnowToggle enabled={snow} onToggle={() => setSnow((current) => !current)} />
       {!selected ? (
         <StoryIndex data={orderedBook} onSelect={openStory} />
       ) : (

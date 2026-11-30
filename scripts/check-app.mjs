@@ -89,4 +89,10 @@ if (!snowSource.includes('scene:')) throw new Error('snow layer has no scene pro
 if (!snowSource.includes('ctx.ellipse')) throw new Error('space scene is missing');
 if (!snowSource.includes('forest')) throw new Error('forest scene is missing');
 if (!appSource.includes('sceneForSlug')) throw new Error('story scenes are not selected');
+if (!appSource.includes('const [snow, setSnow] = useState(false)')) throw new Error('snow is not off by default');
+if (!appSource.includes('SnowToggle')) throw new Error('snow toggle is not mounted');
+if (!readerSource.includes('reader-actions')) throw new Error('bottom action bar is missing');
+if (!cssSource.includes('.snow-toggle')) throw new Error('snow toggle is not styled');
+if (!cssSource.includes('.reader-actions')) throw new Error('bottom action bar is not styled');
+if (cssSource.includes('.back-button')) throw new Error('old top back button remains');
 console.log('OK: editorial React reader builds cleanly');

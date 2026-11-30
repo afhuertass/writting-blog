@@ -127,21 +127,9 @@ export function StoryReader({ story, author, theme, nextStory, onBack, onNext }:
       </div>
 
       <header className="reader-header">
-        <button type="button" className="back-button" onClick={onBack}>← Volver</button>
-        <button
-          type="button"
-          className="focus-toggle"
-          aria-pressed={focus}
-          onClick={() => setFocus((current) => !current)}
-        >
-          {focus ? 'Salir de foco' : 'Foco'}
-        </button>
-        <button type="button" className="copy-link" onClick={copyLink}>
-          {copied ? 'Copiado' : 'Copiar enlace'}
-        </button>
         <span className="reader-title">{story.title}</span>
         <span className="reader-author">{author}</span>
-        <span className="reader-time">≈ {minutesLeft} min restantes</span>
+        <span className="reader-time">≈ {minutesLeft} min</span>
       </header>
 
       <div className="reader-progress" aria-hidden="true">
@@ -160,6 +148,25 @@ export function StoryReader({ story, author, theme, nextStory, onBack, onNext }:
           <p className="story-paragraph" key={`${story.slug}-${index}`}>{paragraph}</p>
         ))}
       </article>
+
+      <nav className="reader-actions" aria-label="Acciones de lectura">
+        <button type="button" className="action-button action-back" onClick={onBack}>
+          <span className="action-icon" aria-hidden="true">←</span> Volver
+        </button>
+        <button
+          type="button"
+          className="action-button action-focus"
+          aria-pressed={focus}
+          onClick={() => setFocus((current) => !current)}
+        >
+          <span className="action-icon" aria-hidden="true">◎</span>
+          {focus ? 'Salir de foco' : 'Foco'}
+        </button>
+        <button type="button" className="action-button action-copy" onClick={copyLink}>
+          <span className="action-icon" aria-hidden="true">⧉</span>
+          {copied ? 'Copiado' : 'Copiar enlace'}
+        </button>
+      </nav>
 
       <footer className="article-end">
         <span>Fin · {story.title}</span>
